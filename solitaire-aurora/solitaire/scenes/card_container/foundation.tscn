@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://cj7innab2rlbm"]
+
+[ext_resource type="Script" uid="uid://ckmkbhnds14ft" path="res://solitaire/scenes/card_container/foundation.gd" id="1_ekcg4"]
+[ext_resource type="Texture2D" uid="uid://dtflrea27nlrp" path="res://solitaire/assets/images/spots/freecell_card_spot.png" id="2_ekcg4"]
+
+[node name="Foundation" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_ekcg4")
+stack_display_gap = 0
+max_stack_display = 13
+allow_card_movement = false
+align_drop_zone_with_top_card = false
+sensor_visibility = true
+
+[node name="Sensor" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_ekcg4")

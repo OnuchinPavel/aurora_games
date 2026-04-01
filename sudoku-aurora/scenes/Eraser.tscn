@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://j6wnmk21c44m"]
+
+[ext_resource type="Texture2D" uid="uid://cf65olnsapr1u" path="res://assets/Erase.svg" id="1_vhqeu"]
+[ext_resource type="Script" uid="uid://b7m05fpv0o7hv" path="res://scripts/eraser.gd" id="1_yhfwg"]
+[ext_resource type="LabelSettings" uid="uid://dnfirnws2kfb5" path="res://font_buttons.tres" id="2_yhfwg"]
+[ext_resource type="Script" uid="uid://bj0fjdinixiwm" path="res://scenes/button.gd" id="3_yiw4f"]
+
+[node name="Eraser" type="VBoxContainer"]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_yhfwg")
+
+[node name="TextureButton" type="TextureButton" parent="."]
+custom_minimum_size = Vector2(320, 200)
+layout_mode = 2
+texture_normal = ExtResource("1_vhqeu")
+stretch_mode = 3
+script = ExtResource("3_yiw4f")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 2
+text = "Стереть"
+label_settings = ExtResource("2_yhfwg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]

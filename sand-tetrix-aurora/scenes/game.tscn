@@ -1,0 +1,194 @@
+[gd_scene load_steps=14 format=3 uid="uid://dq05pcnj58yp0"]
+
+[ext_resource type="Script" uid="uid://bptu46glijav3" path="res://scripts/Game.gd" id="1_kvpfn"]
+[ext_resource type="Texture2D" uid="uid://dy2bxojlocuce" path="res://assets/Sprite-0003.png" id="3_vtaks"]
+[ext_resource type="TileSet" uid="uid://bfpj086bwd80y" path="res://resources/tile_set.tres" id="4_0tnpc"]
+[ext_resource type="Script" uid="uid://bq1kht5hni4pg" path="res://scripts/TileMap.gd" id="7_rysoc"]
+[ext_resource type="Texture2D" uid="uid://c214huey8q6l7" path="res://assets/btpl.png" id="8_gee14"]
+[ext_resource type="Texture2D" uid="uid://d4f2tsaht1uhw" path="res://assets/Background.png" id="9_0tnpc"]
+[ext_resource type="Texture2D" uid="uid://d3hqdfcmscot0" path="res://assets/btrs.png" id="9_kvpfn"]
+[ext_resource type="FontFile" uid="uid://1857rmsrkaj6" path="res://assets/PressStart2P-Regular.ttf" id="9_vtaks"]
+[ext_resource type="Script" uid="uid://cnwfrelfhn1ng" path="res://scripts/ScoreLabel.gd" id="11_5newe"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_arp2o"]
+line_spacing = 24.0
+font = ExtResource("9_vtaks")
+font_size = 72
+
+[sub_resource type="LabelSettings" id="LabelSettings_gee14"]
+font = ExtResource("9_vtaks")
+font_size = 64
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_cmcjb"]
+font = ExtResource("9_vtaks")
+font_size = 40
+
+[sub_resource type="LabelSettings" id="LabelSettings_vtaks"]
+font = ExtResource("9_vtaks")
+font_size = 88
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_kvpfn")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="Background" type="Sprite2D" parent="."]
+texture = ExtResource("9_0tnpc")
+
+[node name="Game" type="Node2D" parent="."]
+
+[node name="Border" type="Sprite2D" parent="Game"]
+texture = ExtResource("3_vtaks")
+
+[node name="TileMap" type="TileMapLayer" parent="Game"]
+use_parent_material = true
+tile_set = ExtResource("4_0tnpc")
+script = ExtResource("7_rysoc")
+
+[node name="NextFigureTileMap" type="TileMapLayer" parent="Game/TileMap"]
+use_parent_material = true
+position = Vector2(267, -880)
+scale = Vector2(0.547264, 0.55)
+tile_set = ExtResource("4_0tnpc")
+
+[node name="GameOver" type="Node2D" parent="Game/TileMap"]
+visible = false
+
+[node name="Label" type="Label" parent="Game/TileMap/GameOver"]
+offset_left = -540.0
+offset_top = -128.0
+offset_right = 540.0
+offset_bottom = 128.0
+text = "ИГРА ОКОНЧЕНА!"
+label_settings = SubResource("LabelSettings_arp2o")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Score" type="Label" parent="Game/TileMap/GameOver"]
+offset_left = -540.0
+offset_top = -374.0
+offset_right = 540.0
+offset_bottom = -118.0
+text = "СЧЕТ
+123125125"
+label_settings = SubResource("LabelSettings_arp2o")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BestScore" type="Label" parent="Game/TileMap/GameOver"]
+offset_left = -540.0
+offset_top = -643.0
+offset_right = 540.0
+offset_bottom = -387.0
+text = "РЕКОРД
+123125125"
+label_settings = SubResource("LabelSettings_arp2o")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RestartButton" type="TextureButton" parent="Game/TileMap/GameOver"]
+offset_left = -132.0
+offset_top = 106.0
+offset_right = -88.0
+offset_bottom = 150.0
+scale = Vector2(6, 6)
+texture_normal = ExtResource("9_kvpfn")
+
+[node name="Scores" type="Node2D" parent="Game"]
+script = ExtResource("11_5newe")
+
+[node name="LinesCount" type="Label" parent="Game/Scores"]
+offset_left = -62.0
+offset_top = -905.0
+offset_right = 130.0
+offset_bottom = -841.0
+scale = Vector2(0.5, 0.5)
+text = "000"
+label_settings = SubResource("LabelSettings_gee14")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Score" type="Label" parent="Game/Scores"]
+offset_left = -363.0
+offset_top = -836.0
+offset_right = 21.0
+offset_bottom = -770.0
+text = "0"
+label_settings = SubResource("LabelSettings_cmcjb")
+vertical_alignment = 1
+
+[node name="Level" type="Label" parent="Game/Scores"]
+offset_left = -374.0
+offset_top = -985.0
+offset_right = 314.0
+offset_bottom = -897.0
+scale = Vector2(0.4, 0.4)
+text = "УРОВЕНЬ"
+label_settings = SubResource("LabelSettings_vtaks")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Lines" type="Label" parent="Game/Scores"]
+offset_left = -374.0
+offset_top = -907.0
+offset_right = 314.0
+offset_bottom = -819.0
+scale = Vector2(0.4, 0.4)
+text = "ЛИНИЙ"
+label_settings = SubResource("LabelSettings_vtaks")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LevelCount" type="Label" parent="Game/Scores"]
+offset_left = -62.0
+offset_top = -985.0
+offset_right = 130.0
+offset_bottom = -921.0
+scale = Vector2(0.5, 0.5)
+text = "000"
+label_settings = SubResource("LabelSettings_gee14")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PauseButton" type="TextureButton" parent="."]
+offset_left = 407.0
+offset_top = -1012.0
+offset_right = 528.0
+offset_bottom = -891.0
+
+[node name="Pause" type="Node2D" parent="."]
+process_mode = 2
+visible = false
+
+[node name="Label" type="Label" parent="Pause"]
+offset_left = -540.0
+offset_top = -128.0
+offset_right = 540.0
+offset_bottom = 128.0
+text = "ПАУЗА"
+label_settings = SubResource("LabelSettings_arp2o")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ResumeButton" type="TextureButton" parent="Pause"]
+texture_filter = 1
+offset_left = -132.0
+offset_top = 87.0
+offset_right = -88.0
+offset_bottom = 131.0
+scale = Vector2(6, 6)
+texture_normal = ExtResource("8_gee14")
+
+[node name="RestartButton" type="TextureButton" parent="Pause"]
+offset_left = -132.0
+offset_top = 419.0
+offset_right = -88.0
+offset_bottom = 463.0
+scale = Vector2(6, 6)
+texture_normal = ExtResource("9_kvpfn")
+
+[connection signal="button_up" from="Game/TileMap/GameOver/RestartButton" to="." method="_on_restart_button_button_up"]
+[connection signal="button_up" from="PauseButton" to="." method="_on_pause_button_button_up"]
+[connection signal="button_up" from="Pause/ResumeButton" to="." method="_on_resume_button_button_up"]
+[connection signal="button_up" from="Pause/RestartButton" to="." method="_on_restart_button_button_up"]

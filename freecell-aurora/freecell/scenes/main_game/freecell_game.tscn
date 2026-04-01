@@ -1,0 +1,381 @@
+[gd_scene load_steps=29 format=3 uid="uid://4sjnrl4pid6b"]
+
+[ext_resource type="PackedScene" uid="uid://c7u8hryloq7hy" path="res://addons/card-framework/card_manager.tscn" id="1_kh5ya"]
+[ext_resource type="Script" uid="uid://dfipwybqb13ee" path="res://freecell/scenes/main_game/freecell_game.gd" id="1_qroca"]
+[ext_resource type="PackedScene" uid="uid://dghhf8lu7oopx" path="res://freecell/scenes/card_container/freecell.tscn" id="2_3jyru"]
+[ext_resource type="Texture2D" uid="uid://dp5xmyx162or3" path="res://freecell/assets/BackGround.png" id="2_w2wm7"]
+[ext_resource type="Texture2D" uid="uid://x2dowdfg6bel" path="res://freecell/assets/Rectangle 10.png" id="3_81wsg"]
+[ext_resource type="LabelSettings" uid="uid://dyypytdq0va34" path="res://freecell/assets/font_lables.tres" id="3_s3gpi"]
+[ext_resource type="LabelSettings" uid="uid://d0idvhfeo3wh7" path="res://freecell/assets/font_scores.tres" id="4_g2kyu"]
+[ext_resource type="PackedScene" uid="uid://c644xfredmjoj" path="res://freecell/scenes/card_factory/frecell_card_factory.tscn" id="4_hp8si"]
+[ext_resource type="PackedScene" uid="uid://d134c8yu6d6qv" path="res://freecell/scenes/card_container/foundation.tscn" id="4_ivlr5"]
+[ext_resource type="Texture2D" uid="uid://dw28oidi3ygg8" path="res://freecell/assets/Undo.png" id="5_g2kyu"]
+[ext_resource type="Texture2D" uid="uid://cgp338le53h7n" path="res://freecell/assets/Restart.png" id="6_k15v4"]
+[ext_resource type="Texture2D" uid="uid://dot4bb6uj68yn" path="res://freecell/assets/NewGame.png" id="6_un8cr"]
+[ext_resource type="Texture2D" uid="uid://ciq4unq0c1ema" path="res://freecell/assets/images/spots/foundation_heart_spot.png" id="7_epxn1"]
+[ext_resource type="FontFile" uid="uid://cqjanefmrqp8n" path="res://freecell/assets/Geist-Medium.ttf" id="7_k15v4"]
+[ext_resource type="PackedScene" uid="uid://bn72g6fewh8aq" path="res://freecell/scenes/card_container/tableau.tscn" id="7_wmb6j"]
+[ext_resource type="PackedScene" uid="uid://dxmui4fuxab8t" path="res://freecell/scenes/main_game/game_generator.tscn" id="8_flq1e"]
+[ext_resource type="Texture2D" uid="uid://cl7jpb0rqwpjq" path="res://freecell/assets/images/spots/foundation_spade_spot.png" id="8_neli8"]
+[ext_resource type="Texture2D" uid="uid://cs060bvtns8hy" path="res://freecell/assets/images/spots/foundation_diamond_spot.png" id="9_mghkt"]
+[ext_resource type="Texture2D" uid="uid://c7x2lxmfwbnfc" path="res://freecell/assets/images/spots/foundation_club_spot.png" id="10_lka7w"]
+[ext_resource type="PackedScene" uid="uid://dk6rb7lhv1ef6" path="res://addons/card-framework/pile.tscn" id="12_yh0vm"]
+[ext_resource type="PackedScene" uid="uid://cke08pyglaa48" path="res://freecell/scenes/dialog/restart_game_dialog.tscn" id="14_674kq"]
+[ext_resource type="PackedScene" uid="uid://ddx72jvfinglm" path="res://freecell/scenes/dialog/go_to_menu_dialog.tscn" id="15_2mski"]
+[ext_resource type="PackedScene" uid="uid://br04c2rylm2m1" path="res://freecell/scenes/dialog/result_dialog.tscn" id="16_k3qx6"]
+[ext_resource type="Theme" uid="uid://3v42vgwf6ckg" path="res://freecell/scenes/main_game/theme_dialog.tres" id="22_k15v4"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_0rlua"]
+font = ExtResource("7_k15v4")
+font_size = 34
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5g7xq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0xr5u"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_l6lc3"]
+
+[node name="FreecellGame" type="Node"]
+script = ExtResource("1_qroca")
+
+[node name="Background" type="TextureRect" parent="."]
+z_index = -1001
+offset_left = -1134.0
+offset_top = -873.0
+offset_right = 1266.0
+offset_bottom = 1527.0
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_w2wm7")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_left = -627.0
+offset_top = 1696.0
+offset_right = 2217.0
+offset_bottom = 1920.0
+texture = ExtResource("3_81wsg")
+
+[node name="Literals" type="HBoxContainer" parent="."]
+offset_top = 76.0
+offset_right = 1262.0
+offset_bottom = 160.0
+
+[node name="ScoreLabel" type="Label" parent="Literals"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "СЧЕТ"
+label_settings = ExtResource("3_s3gpi")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TimeLabel" type="Label" parent="Literals"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "ВРЕМЯ"
+label_settings = ExtResource("3_s3gpi")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MovesLabel" type="Label" parent="Literals"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "ХОДОВ"
+label_settings = ExtResource("3_s3gpi")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Score" type="Label" parent="."]
+custom_minimum_size = Vector2(400, 0)
+offset_top = 128.0
+offset_right = 418.0
+offset_bottom = 192.0
+size_flags_horizontal = 3
+text = "123123111121"
+label_settings = ExtResource("4_g2kyu")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Time" type="Label" parent="."]
+custom_minimum_size = Vector2(400, 0)
+offset_left = 422.0
+offset_top = 128.0
+offset_right = 840.0
+offset_bottom = 192.0
+size_flags_horizontal = 3
+text = "03:22"
+label_settings = ExtResource("4_g2kyu")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Moves" type="Label" parent="."]
+custom_minimum_size = Vector2(400, 0)
+offset_left = 844.0
+offset_top = 128.0
+offset_right = 1262.0
+offset_bottom = 192.0
+size_flags_horizontal = 3
+text = "99"
+label_settings = ExtResource("4_g2kyu")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonRestart" type="TextureButton" parent="."]
+offset_left = 557.0
+offset_top = 1719.0
+offset_right = 707.0
+offset_bottom = 1869.0
+texture_normal = ExtResource("6_k15v4")
+
+[node name="Label" type="Label" parent="ButtonRestart"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 10.0
+offset_bottom = 43.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Рестарт"
+label_settings = SubResource("LabelSettings_0rlua")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonNewGame" type="TextureButton" parent="."]
+offset_left = 176.0
+offset_top = 1719.0
+offset_right = 326.0
+offset_bottom = 1869.0
+texture_normal = ExtResource("6_un8cr")
+
+[node name="Label" type="Label" parent="ButtonNewGame"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 10.0
+offset_bottom = 43.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Играть"
+label_settings = SubResource("LabelSettings_0rlua")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonUndo" type="TextureButton" parent="."]
+offset_left = 938.0
+offset_top = 1719.0
+offset_right = 1088.0
+offset_bottom = 1869.0
+texture_normal = ExtResource("5_g2kyu")
+
+[node name="Label" type="Label" parent="ButtonUndo"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 10.0
+offset_bottom = 43.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Отменить"
+label_settings = SubResource("LabelSettings_0rlua")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CardManager" parent="." instance=ExtResource("1_kh5ya")]
+card_factory_scene = ExtResource("4_hp8si")
+
+[node name="Tableau_1" parent="CardManager" instance=ExtResource("7_wmb6j")]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+offset_left = 16.0
+offset_top = 529.0
+offset_right = 166.0
+offset_bottom = 569.0
+
+[node name="Tableau_2" parent="CardManager" instance=ExtResource("7_wmb6j")]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+offset_left = 170.0
+offset_top = 529.0
+offset_right = 320.0
+offset_bottom = 569.0
+
+[node name="Tableau_3" parent="CardManager" instance=ExtResource("7_wmb6j")]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+offset_left = 324.0
+offset_top = 529.0
+offset_right = 474.0
+offset_bottom = 569.0
+
+[node name="Tableau_4" parent="CardManager" instance=ExtResource("7_wmb6j")]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+offset_left = 478.0
+offset_top = 529.0
+offset_right = 628.0
+offset_bottom = 569.0
+
+[node name="Tableau_5" parent="CardManager" instance=ExtResource("7_wmb6j")]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+offset_left = 632.0
+offset_top = 529.0
+offset_right = 782.0
+offset_bottom = 569.0
+
+[node name="Tableau_6" parent="CardManager" instance=ExtResource("7_wmb6j")]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+offset_left = 786.0
+offset_top = 529.0
+offset_right = 936.0
+offset_bottom = 569.0
+
+[node name="Tableau_7" parent="CardManager" instance=ExtResource("7_wmb6j")]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+offset_left = 940.0
+offset_top = 529.0
+offset_right = 1090.0
+offset_bottom = 569.0
+
+[node name="Tableau_8" parent="CardManager" instance=ExtResource("7_wmb6j")]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+offset_left = 1094.0
+offset_top = 529.0
+offset_right = 1244.0
+offset_bottom = 569.0
+
+[node name="Freecell_1" parent="CardManager" instance=ExtResource("2_3jyru")]
+custom_minimum_size = Vector2(152, 0)
+layout_mode = 2
+offset_top = 240.0
+offset_right = 152.0
+offset_bottom = 280.0
+
+[node name="Freecell_2" parent="CardManager" instance=ExtResource("2_3jyru")]
+custom_minimum_size = Vector2(152, 0)
+layout_mode = 2
+offset_left = 154.0
+offset_top = 240.0
+offset_right = 306.0
+offset_bottom = 280.0
+
+[node name="Freecell_3" parent="CardManager" instance=ExtResource("2_3jyru")]
+custom_minimum_size = Vector2(152, 0)
+layout_mode = 2
+offset_left = 308.0
+offset_top = 240.0
+offset_right = 460.0
+offset_bottom = 280.0
+
+[node name="Freecell_4" parent="CardManager" instance=ExtResource("2_3jyru")]
+z_index = 100
+custom_minimum_size = Vector2(152, 0)
+layout_mode = 2
+offset_left = 462.0
+offset_top = 240.0
+offset_right = 614.0
+offset_bottom = 280.0
+
+[node name="StartPosition" parent="CardManager" instance=ExtResource("12_yh0vm")]
+offset_left = 571.0
+offset_top = 1245.0
+offset_right = 571.0
+offset_bottom = 1245.0
+stack_display_gap = 0
+max_stack_display = 1
+allow_card_movement = false
+restrict_to_top_card = false
+align_drop_zone_with_top_card = false
+enable_drop_zone = false
+
+[node name="Foundation_Heart" parent="CardManager" instance=ExtResource("4_ivlr5")]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+offset_left = 650.0
+offset_top = 240.0
+offset_right = 800.0
+offset_bottom = 280.0
+suit = 2
+sensor_texture = ExtResource("7_epxn1")
+
+[node name="Foundation_Spade" parent="CardManager" instance=ExtResource("4_ivlr5")]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+offset_left = 804.0
+offset_top = 240.0
+offset_right = 954.0
+offset_bottom = 280.0
+suit = 1
+sensor_texture = ExtResource("8_neli8")
+
+[node name="Foundation_Diamond" parent="CardManager" instance=ExtResource("4_ivlr5")]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+offset_left = 958.0
+offset_top = 240.0
+offset_right = 1108.0
+offset_bottom = 280.0
+suit = 3
+sensor_texture = ExtResource("9_mghkt")
+
+[node name="Foundation_Club" parent="CardManager" instance=ExtResource("4_ivlr5")]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+offset_left = 1112.0
+offset_top = 240.0
+offset_right = 1262.0
+offset_bottom = 280.0
+suit = 4
+sensor_texture = ExtResource("10_lka7w")
+
+[node name="GameGenerator" parent="." instance=ExtResource("8_flq1e")]
+
+[node name="RestartGameDialog" parent="." instance=ExtResource("14_674kq")]
+title = "Заново?"
+initial_position = 2
+size = Vector2i(512, 200)
+theme = ExtResource("22_k15v4")
+ok_button_text = "Да"
+dialog_text = ""
+dialog_close_on_escape = false
+cancel_button_text = "Нет"
+
+[node name="GoToMenuDialog" parent="." instance=ExtResource("15_2mski")]
+title = "Новая игра?"
+initial_position = 2
+size = Vector2i(512, 200)
+theme = ExtResource("22_k15v4")
+ok_button_text = "Да"
+dialog_text = ""
+dialog_close_on_escape = false
+cancel_button_text = "Нет"
+
+[node name="Information" type="TextEdit" parent="."]
+visible = false
+offset_left = 17.0
+offset_top = 1855.0
+offset_right = 1917.0
+offset_bottom = 1885.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5g7xq")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_0xr5u")
+theme_override_styles/read_only = SubResource("StyleBoxEmpty_l6lc3")
+editable = false
+context_menu_enabled = false
+shortcut_keys_enabled = false
+deselect_on_focus_loss_enabled = false
+drag_and_drop_selection_enabled = false
+virtual_keyboard_enabled = false
+middle_mouse_paste_enabled = false
+
+[node name="ResultDialog" parent="." instance=ExtResource("16_k3qx6")]
+size = Vector2i(240, 197)
+theme = ExtResource("22_k15v4")
+
+[node name="Camera2D" type="Camera2D" parent="."]

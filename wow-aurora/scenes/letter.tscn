@@ -1,0 +1,34 @@
+[gd_scene load_steps=5 format=3 uid="uid://bqfiukwwtuepj"]
+
+[ext_resource type="Script" uid="uid://bb63s7q0hvct5" path="res://scripts/letter.gd" id="1_antxc"]
+[ext_resource type="Texture2D" uid="uid://cvj1gf3tddav3" path="res://assets/LetterBack.svg" id="1_s3w0n"]
+[ext_resource type="LabelSettings" uid="uid://bkt5f8w0hcsi" path="res://data/font.tres" id="3_antxc"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_s3w0n"]
+radius = 100.0
+
+[node name="Letter" type="Node2D"]
+script = ExtResource("1_antxc")
+
+[node name="Background" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("1_s3w0n")
+
+[node name="Label" type="Label" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = -100.0
+offset_right = 100.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = ExtResource("3_antxc")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_s3w0n")

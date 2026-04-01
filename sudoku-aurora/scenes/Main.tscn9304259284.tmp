@@ -1,0 +1,450 @@
+[gd_scene load_steps=16 format=3 uid="uid://bfpaxhar67wl6"]
+
+[ext_resource type="Texture2D" uid="uid://dh32gyeffpwkx" path="res://assets/Grid.svg" id="1_elqb8"]
+[ext_resource type="Script" uid="uid://bteij1exowapt" path="res://scripts/game.gd" id="1_qmy6f"]
+[ext_resource type="LabelSettings" uid="uid://cukx6mshgthed" path="res://font_grid_label.tres" id="2_c01mt"]
+[ext_resource type="Texture2D" uid="uid://dstujq65kh53b" path="res://assets/Undo.svg" id="2_vcsgt"]
+[ext_resource type="Texture2D" uid="uid://040lbaxfuoax" path="res://assets/Pencil.svg" id="3_c01mt"]
+[ext_resource type="Texture2D" uid="uid://dwidxye0n0ba4" path="res://assets/Pause.svg" id="3_nxtc6"]
+[ext_resource type="Texture2D" uid="uid://cf65olnsapr1u" path="res://assets/Erase.svg" id="4_nxtc6"]
+[ext_resource type="LabelSettings" uid="uid://dnfirnws2kfb5" path="res://font_buttons.tres" id="5_jlsqs"]
+[ext_resource type="PackedScene" uid="uid://cn5pd3gk2fv75" path="res://scenes/Cell.tscn" id="5_mwfav"]
+[ext_resource type="Texture2D" uid="uid://crej7vakp28cg" path="res://assets/Off.svg" id="8_lhr70"]
+[ext_resource type="PackedScene" uid="uid://b8wkvlx4dih2p" path="res://scenes/Number.tscn" id="8_q8u5g"]
+[ext_resource type="FontFile" uid="uid://datdv6ka1464f" path="res://fonts/Roboto-Medium.ttf" id="9_bjd11"]
+[ext_resource type="Texture2D" uid="uid://bnsmdtw3iwt5p" path="res://assets/Back2Menu.svg" id="9_q8u5g"]
+[ext_resource type="Script" uid="uid://coasjdfqbmt2e" path="res://scripts/select.gd" id="9_wp0k4"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_qmy6f"]
+font = ExtResource("9_bjd11")
+font_size = 24
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_qmy6f")
+
+[node name="UI" type="Node2D" parent="."]
+
+[node name="Difficult" type="Label" parent="UI"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 472.5
+offset_top = 197.0
+offset_right = 741.5
+offset_bottom = 292.0
+grow_horizontal = 2
+scale = Vector2(0.5, 0.5)
+text = "Лёгкий"
+label_settings = ExtResource("2_c01mt")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Health" type="Label" parent="UI"]
+offset_left = 15.0
+offset_top = 197.0
+offset_right = 518.0
+offset_bottom = 292.0
+scale = Vector2(0.5, 0.5)
+text = "Ошибки: 1 / 3"
+label_settings = ExtResource("2_c01mt")
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Pause" type="Sprite2D" parent="UI"]
+position = Vector2(1044, 223)
+texture = ExtResource("3_nxtc6")
+
+[node name="Time" type="Label" parent="UI/Pause"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -144.0
+offset_top = -18.0
+offset_right = 55.0
+offset_bottom = 77.0
+grow_horizontal = 0
+scale = Vector2(0.4, 0.4)
+text = "02:47"
+label_settings = ExtResource("2_c01mt")
+metadata/_edit_use_anchors_ = true
+
+[node name="Grid" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(540, 780)
+texture = ExtResource("1_elqb8")
+
+[node name="SubGrid_1" type="Node2D" parent="Grid"]
+position = Vector2(-348, -348)
+
+[node name="1" parent="Grid/SubGrid_1" instance=ExtResource("5_mwfav")]
+position = Vector2(-115, -115)
+
+[node name="2" parent="Grid/SubGrid_1" instance=ExtResource("5_mwfav")]
+position = Vector2(0, -115)
+
+[node name="3" parent="Grid/SubGrid_1" instance=ExtResource("5_mwfav")]
+position = Vector2(115, -115)
+
+[node name="4" parent="Grid/SubGrid_1" instance=ExtResource("5_mwfav")]
+position = Vector2(-115, 0)
+
+[node name="5" parent="Grid/SubGrid_1" instance=ExtResource("5_mwfav")]
+
+[node name="6" parent="Grid/SubGrid_1" instance=ExtResource("5_mwfav")]
+position = Vector2(115, 0)
+
+[node name="7" parent="Grid/SubGrid_1" instance=ExtResource("5_mwfav")]
+position = Vector2(-115, 115)
+
+[node name="8" parent="Grid/SubGrid_1" instance=ExtResource("5_mwfav")]
+position = Vector2(0, 115)
+
+[node name="9" parent="Grid/SubGrid_1" instance=ExtResource("5_mwfav")]
+position = Vector2(115, 115)
+
+[node name="SubGrid_2" type="Node2D" parent="Grid"]
+position = Vector2(0, -348)
+
+[node name="1" parent="Grid/SubGrid_2" instance=ExtResource("5_mwfav")]
+position = Vector2(-115, -115)
+
+[node name="2" parent="Grid/SubGrid_2" instance=ExtResource("5_mwfav")]
+position = Vector2(0, -115)
+
+[node name="3" parent="Grid/SubGrid_2" instance=ExtResource("5_mwfav")]
+position = Vector2(115, -115)
+
+[node name="4" parent="Grid/SubGrid_2" instance=ExtResource("5_mwfav")]
+position = Vector2(-115, 0)
+
+[node name="5" parent="Grid/SubGrid_2" instance=ExtResource("5_mwfav")]
+
+[node name="6" parent="Grid/SubGrid_2" instance=ExtResource("5_mwfav")]
+position = Vector2(115, 0)
+
+[node name="7" parent="Grid/SubGrid_2" instance=ExtResource("5_mwfav")]
+position = Vector2(-115, 115)
+
+[node name="8" parent="Grid/SubGrid_2" instance=ExtResource("5_mwfav")]
+position = Vector2(0, 115)
+
+[node name="9" parent="Grid/SubGrid_2" instance=ExtResource("5_mwfav")]
+position = Vector2(115, 115)
+
+[node name="SubGrid_3" type="Node2D" parent="Grid"]
+position = Vector2(348, -348)
+
+[node name="1" parent="Grid/SubGrid_3" instance=ExtResource("5_mwfav")]
+position = Vector2(-115, -115)
+
+[node name="2" parent="Grid/SubGrid_3" instance=ExtResource("5_mwfav")]
+position = Vector2(0, -115)
+
+[node name="3" parent="Grid/SubGrid_3" instance=ExtResource("5_mwfav")]
+position = Vector2(115, -115)
+
+[node name="4" parent="Grid/SubGrid_3" instance=ExtResource("5_mwfav")]
+position = Vector2(-115, 0)
+
+[node name="5" parent="Grid/SubGrid_3" instance=ExtResource("5_mwfav")]
+
+[node name="6" parent="Grid/SubGrid_3" instance=ExtResource("5_mwfav")]
+position = Vector2(115, 0)
+
+[node name="7" parent="Grid/SubGrid_3" instance=ExtResource("5_mwfav")]
+position = Vector2(-115, 115)
+
+[node name="8" parent="Grid/SubGrid_3" instance=ExtResource("5_mwfav")]
+position = Vector2(0, 115)
+
+[node name="9" parent="Grid/SubGrid_3" instance=ExtResource("5_mwfav")]
+position = Vector2(115, 115)
+
+[node name="SubGrid_4" type="Node2D" parent="Grid"]
+position = Vector2(-348, 0)
+
+[node name="1" parent="Grid/SubGrid_4" instance=ExtResource("5_mwfav")]
+position = Vector2(-115, -115)
+
+[node name="2" parent="Grid/SubGrid_4" instance=ExtResource("5_mwfav")]
+position = Vector2(0, -115)
+
+[node name="3" parent="Grid/SubGrid_4" instance=ExtResource("5_mwfav")]
+position = Vector2(115, -115)
+
+[node name="4" parent="Grid/SubGrid_4" instance=ExtResource("5_mwfav")]
+position = Vector2(-115, 0)
+
+[node name="5" parent="Grid/SubGrid_4" instance=ExtResource("5_mwfav")]
+
+[node name="6" parent="Grid/SubGrid_4" instance=ExtResource("5_mwfav")]
+position = Vector2(115, 0)
+
+[node name="7" parent="Grid/SubGrid_4" instance=ExtResource("5_mwfav")]
+position = Vector2(-115, 115)
+
+[node name="8" parent="Grid/SubGrid_4" instance=ExtResource("5_mwfav")]
+position = Vector2(0, 115)
+
+[node name="9" parent="Grid/SubGrid_4" instance=ExtResource("5_mwfav")]
+position = Vector2(115, 115)
+
+[node name="SubGrid_5" type="Node2D" parent="Grid"]
+position = Vector2(0, -1)
+
+[node name="1" parent="Grid/SubGrid_5" instance=ExtResource("5_mwfav")]
+position = Vector2(-115, -115)
+
+[node name="2" parent="Grid/SubGrid_5" instance=ExtResource("5_mwfav")]
+position = Vector2(0, -115)
+
+[node name="3" parent="Grid/SubGrid_5" instance=ExtResource("5_mwfav")]
+position = Vector2(115, -115)
+
+[node name="4" parent="Grid/SubGrid_5" instance=ExtResource("5_mwfav")]
+position = Vector2(-115, 0)
+
+[node name="5" parent="Grid/SubGrid_5" instance=ExtResource("5_mwfav")]
+
+[node name="6" parent="Grid/SubGrid_5" instance=ExtResource("5_mwfav")]
+position = Vector2(115, 0)
+
+[node name="7" parent="Grid/SubGrid_5" instance=ExtResource("5_mwfav")]
+position = Vector2(-115, 115)
+
+[node name="8" parent="Grid/SubGrid_5" instance=ExtResource("5_mwfav")]
+position = Vector2(0, 115)
+
+[node name="9" parent="Grid/SubGrid_5" instance=ExtResource("5_mwfav")]
+position = Vector2(115, 115)
+
+[node name="SubGrid_6" type="Node2D" parent="Grid"]
+position = Vector2(348, 0)
+
+[node name="1" parent="Grid/SubGrid_6" instance=ExtResource("5_mwfav")]
+position = Vector2(-115, -115)
+
+[node name="2" parent="Grid/SubGrid_6" instance=ExtResource("5_mwfav")]
+position = Vector2(0, -115)
+
+[node name="3" parent="Grid/SubGrid_6" instance=ExtResource("5_mwfav")]
+position = Vector2(115, -115)
+
+[node name="4" parent="Grid/SubGrid_6" instance=ExtResource("5_mwfav")]
+position = Vector2(-115, 0)
+
+[node name="5" parent="Grid/SubGrid_6" instance=ExtResource("5_mwfav")]
+
+[node name="6" parent="Grid/SubGrid_6" instance=ExtResource("5_mwfav")]
+position = Vector2(115, 0)
+
+[node name="7" parent="Grid/SubGrid_6" instance=ExtResource("5_mwfav")]
+position = Vector2(-115, 115)
+
+[node name="8" parent="Grid/SubGrid_6" instance=ExtResource("5_mwfav")]
+position = Vector2(0, 115)
+
+[node name="9" parent="Grid/SubGrid_6" instance=ExtResource("5_mwfav")]
+position = Vector2(115, 115)
+
+[node name="SubGrid_7" type="Node2D" parent="Grid"]
+position = Vector2(-348, 347)
+
+[node name="1" parent="Grid/SubGrid_7" instance=ExtResource("5_mwfav")]
+position = Vector2(-115, -115)
+
+[node name="2" parent="Grid/SubGrid_7" instance=ExtResource("5_mwfav")]
+position = Vector2(0, -115)
+
+[node name="3" parent="Grid/SubGrid_7" instance=ExtResource("5_mwfav")]
+position = Vector2(115, -115)
+
+[node name="4" parent="Grid/SubGrid_7" instance=ExtResource("5_mwfav")]
+position = Vector2(-115, 0)
+
+[node name="5" parent="Grid/SubGrid_7" instance=ExtResource("5_mwfav")]
+
+[node name="6" parent="Grid/SubGrid_7" instance=ExtResource("5_mwfav")]
+position = Vector2(115, 0)
+
+[node name="7" parent="Grid/SubGrid_7" instance=ExtResource("5_mwfav")]
+position = Vector2(-115, 115)
+
+[node name="8" parent="Grid/SubGrid_7" instance=ExtResource("5_mwfav")]
+position = Vector2(0, 115)
+
+[node name="9" parent="Grid/SubGrid_7" instance=ExtResource("5_mwfav")]
+position = Vector2(115, 115)
+
+[node name="SubGrid_8" type="Node2D" parent="Grid"]
+position = Vector2(0, 347)
+
+[node name="1" parent="Grid/SubGrid_8" instance=ExtResource("5_mwfav")]
+position = Vector2(-115, -115)
+
+[node name="2" parent="Grid/SubGrid_8" instance=ExtResource("5_mwfav")]
+position = Vector2(0, -115)
+
+[node name="3" parent="Grid/SubGrid_8" instance=ExtResource("5_mwfav")]
+position = Vector2(115, -115)
+
+[node name="4" parent="Grid/SubGrid_8" instance=ExtResource("5_mwfav")]
+position = Vector2(-115, 0)
+
+[node name="5" parent="Grid/SubGrid_8" instance=ExtResource("5_mwfav")]
+
+[node name="6" parent="Grid/SubGrid_8" instance=ExtResource("5_mwfav")]
+position = Vector2(115, 0)
+
+[node name="7" parent="Grid/SubGrid_8" instance=ExtResource("5_mwfav")]
+position = Vector2(-115, 115)
+
+[node name="8" parent="Grid/SubGrid_8" instance=ExtResource("5_mwfav")]
+position = Vector2(0, 115)
+
+[node name="9" parent="Grid/SubGrid_8" instance=ExtResource("5_mwfav")]
+position = Vector2(115, 115)
+
+[node name="SubGrid_9" type="Node2D" parent="Grid"]
+position = Vector2(348, 347)
+
+[node name="1" parent="Grid/SubGrid_9" instance=ExtResource("5_mwfav")]
+position = Vector2(-115, -115)
+
+[node name="2" parent="Grid/SubGrid_9" instance=ExtResource("5_mwfav")]
+position = Vector2(0, -115)
+
+[node name="3" parent="Grid/SubGrid_9" instance=ExtResource("5_mwfav")]
+position = Vector2(115, -115)
+
+[node name="4" parent="Grid/SubGrid_9" instance=ExtResource("5_mwfav")]
+position = Vector2(-115, 0)
+
+[node name="5" parent="Grid/SubGrid_9" instance=ExtResource("5_mwfav")]
+
+[node name="6" parent="Grid/SubGrid_9" instance=ExtResource("5_mwfav")]
+position = Vector2(115, 0)
+
+[node name="7" parent="Grid/SubGrid_9" instance=ExtResource("5_mwfav")]
+position = Vector2(-115, 115)
+
+[node name="8" parent="Grid/SubGrid_9" instance=ExtResource("5_mwfav")]
+position = Vector2(0, 115)
+
+[node name="9" parent="Grid/SubGrid_9" instance=ExtResource("5_mwfav")]
+position = Vector2(115, 115)
+
+[node name="Buttons" type="Node2D" parent="."]
+position = Vector2(0, 1335)
+
+[node name="Undo" type="Sprite2D" parent="Buttons"]
+position = Vector2(216, 90)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_vcsgt")
+
+[node name="Label" type="Label" parent="Buttons/Undo"]
+offset_left = -150.667
+offset_top = 96.0
+offset_right = 176.333
+offset_bottom = 175.0
+text = "Отменить"
+label_settings = ExtResource("5_jlsqs")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Erase" type="Sprite2D" parent="Buttons"]
+position = Vector2(540, 85)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("4_nxtc6")
+
+[node name="Label" type="Label" parent="Buttons/Erase"]
+offset_left = -112.0
+offset_top = 102.667
+offset_right = 131.0
+offset_bottom = 178.667
+text = "Стереть"
+label_settings = ExtResource("5_jlsqs")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Pencil" type="Sprite2D" parent="Buttons"]
+position = Vector2(864, 84)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("3_c01mt")
+
+[node name="Status" type="Sprite2D" parent="Buttons/Pencil"]
+
+[node name="Label" type="Label" parent="Buttons/Pencil"]
+offset_left = -154.667
+offset_top = 104.0
+offset_right = 154.333
+offset_bottom = 180.0
+text = "Карандаш"
+label_settings = ExtResource("5_jlsqs")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Off" type="Sprite2D" parent="Buttons/Pencil"]
+position = Vector2(98.3333, -88.3335)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("8_lhr70")
+
+[node name="Label" type="Label" parent="Buttons/Pencil/Off"]
+offset_left = -37.0
+offset_top = -21.0
+offset_right = 37.0
+offset_bottom = 21.0
+text = "ВЫКЛ"
+label_settings = SubResource("LabelSettings_qmy6f")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Select" type="Node2D" parent="."]
+position = Vector2(0, 1693)
+scale = Vector2(0.5, 0.5)
+script = ExtResource("9_wp0k4")
+
+[node name="1" parent="Select" instance=ExtResource("8_q8u5g")]
+position = Vector2(132, 0)
+number = 1
+
+[node name="2" parent="Select" instance=ExtResource("8_q8u5g")]
+position = Vector2(369, 0)
+number = 2
+
+[node name="3" parent="Select" instance=ExtResource("8_q8u5g")]
+position = Vector2(606, 0)
+number = 3
+
+[node name="4" parent="Select" instance=ExtResource("8_q8u5g")]
+position = Vector2(843, 0)
+number = 4
+
+[node name="5" parent="Select" instance=ExtResource("8_q8u5g")]
+position = Vector2(1080, 0)
+number = 5
+
+[node name="6" parent="Select" instance=ExtResource("8_q8u5g")]
+position = Vector2(1317, 0)
+number = 6
+
+[node name="7" parent="Select" instance=ExtResource("8_q8u5g")]
+position = Vector2(1554, 0)
+number = 7
+
+[node name="8" parent="Select" instance=ExtResource("8_q8u5g")]
+position = Vector2(1791, 0)
+number = 8
+
+[node name="9" parent="Select" instance=ExtResource("8_q8u5g")]
+position = Vector2(2028, 0)
+number = 9
+
+[node name="BackButton" type="TextureButton" parent="."]
+offset_left = 16.0
+offset_top = 30.0
+offset_right = 101.0
+offset_bottom = 75.0
+scale = Vector2(1.5, 1.5)
+texture_normal = ExtResource("9_q8u5g")

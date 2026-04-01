@@ -1,0 +1,186 @@
+[gd_scene load_steps=20 format=3 uid="uid://blj5g47uwo7m0"]
+
+[ext_resource type="Script" uid="uid://bks6iu82ngdqc" path="res://scripts/main.gd" id="1_5g6v2"]
+[ext_resource type="Texture2D" uid="uid://d38ceuoo614k4" path="res://assets/bg.png" id="1_s2jh7"]
+[ext_resource type="PackedScene" uid="uid://cr3pl7yfk32tb" path="res://scenes/pipe.tscn" id="2_h58j0"]
+[ext_resource type="PackedScene" uid="uid://b6xt1pam4caki" path="res://scenes/bird.tscn" id="3_4ap2d"]
+[ext_resource type="PackedScene" uid="uid://d2ort7tfi33lg" path="res://scenes/ground.tscn" id="4_kx1e6"]
+[ext_resource type="FontFile" uid="uid://3g25xkhbunul" path="res://assets/04B_19__.TTF" id="6_o6xl0"]
+[ext_resource type="Texture2D" uid="uid://tyfvd8gjj5g4" path="res://assets/get_ready.png" id="7_85g3d"]
+[ext_resource type="Texture2D" uid="uid://ccnlj0p5ccml8" path="res://assets/play_button.png" id="7_o6xl0"]
+[ext_resource type="Texture2D" uid="uid://bwd6bonvfl4ky" path="res://assets/tutorial.png" id="8_tipki"]
+[ext_resource type="Texture2D" uid="uid://d10gfisieusg8" path="res://assets/game_over.png" id="10_choun"]
+[ext_resource type="Texture2D" uid="uid://dvy110vl3joo2" path="res://assets/play_button-hold.png" id="10_eb6dy"]
+[ext_resource type="Texture2D" uid="uid://88yq1m8jg2tn" path="res://assets/final_screen.png" id="11_ya4ey"]
+[ext_resource type="Texture2D" uid="uid://dgfx12wof0pj5" path="res://assets/new.png" id="13_muem4"]
+[ext_resource type="Texture2D" uid="uid://cqdayoh58jqwo" path="res://assets/bronze.png" id="13_trceg"]
+[ext_resource type="Texture2D" uid="uid://5tdifpglvnkq" path="res://assets/silver.png" id="14_jbj1t"]
+[ext_resource type="Texture2D" uid="uid://dq6l0mekcby4m" path="res://assets/gold.png" id="15_muem4"]
+[ext_resource type="Texture2D" uid="uid://c4h268f44axa3" path="res://assets/platinum.png" id="16_dp3eg"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_tipki"]
+font = ExtResource("6_o6xl0")
+font_size = 84
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 8
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(4, 4)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ya4ey"]
+font = ExtResource("6_o6xl0")
+font_size = 14
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 4
+shadow_color = Color(0, 0, 0, 1)
+
+[node name="Main" type="Node" node_paths=PackedStringArray("camera", "score_node", "score_label", "bird", "ground", "game_over_layer", "pipe_timer", "start_screen", "flash")]
+script = ExtResource("1_5g6v2")
+camera = NodePath("Camera")
+score_node = NodePath("Score")
+score_label = NodePath("Score/ScoreLabel")
+bird = NodePath("Bird")
+ground = NodePath("Ground")
+game_over_layer = NodePath("GameOver")
+pipe_timer = NodePath("PipeTimer")
+pipe_scene = ExtResource("2_h58j0")
+start_screen = NodePath("StartScreen")
+flash = NodePath("Flash")
+
+[node name="Camera" type="Camera2D" parent="."]
+position = Vector2(363, 470)
+
+[node name="Background" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(576, 318)
+scale = Vector2(4, 4)
+texture = ExtResource("1_s2jh7")
+
+[node name="Bird" parent="." instance=ExtResource("3_4ap2d")]
+texture_filter = 1
+
+[node name="Ground" parent="." instance=ExtResource("4_kx1e6")]
+z_index = 1
+
+[node name="Pipes" type="Node2D" parent="."]
+
+[node name="StartScreen" type="Node2D" parent="."]
+visible = false
+position = Vector2(320, 470)
+
+[node name="Tutorial" type="Sprite2D" parent="StartScreen"]
+texture_filter = 1
+scale = Vector2(5, 5)
+texture = ExtResource("8_tipki")
+
+[node name="Text" type="Sprite2D" parent="StartScreen"]
+texture_filter = 1
+position = Vector2(0, -224)
+scale = Vector2(4, 4)
+texture = ExtResource("7_85g3d")
+
+[node name="PipeTimer" type="Timer" parent="."]
+wait_time = 1.33
+
+[node name="Score" type="Node2D" parent="."]
+visible = false
+
+[node name="ScoreLabel" type="Label" parent="Score"]
+z_index = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -85.0
+offset_right = 85.0
+offset_bottom = 75.0
+grow_horizontal = 2
+text = "0"
+label_settings = SubResource("LabelSettings_tipki")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GameOver" type="Node2D" parent="."]
+visible = false
+z_index = 1
+position = Vector2(320, 470)
+
+[node name="RestartButton" type="TextureButton" parent="GameOver"]
+texture_filter = 1
+offset_left = -72.0
+offset_top = 82.0
+offset_right = -35.0
+offset_bottom = 103.0
+scale = Vector2(4, 4)
+texture_normal = ExtResource("7_o6xl0")
+texture_pressed = ExtResource("10_eb6dy")
+
+[node name="Text" type="Sprite2D" parent="GameOver"]
+texture_filter = 1
+position = Vector2(0, -231)
+scale = Vector2(4, 4)
+texture = ExtResource("10_choun")
+
+[node name="Screen" type="Sprite2D" parent="GameOver"]
+texture_filter = 1
+position = Vector2(0, -52)
+scale = Vector2(4, 4)
+texture = ExtResource("11_ya4ey")
+
+[node name="Score" type="Label" parent="GameOver/Screen"]
+offset_left = -9.25
+offset_top = -13.5
+offset_right = 50.75
+offset_bottom = 1.5
+scale = Vector2(0.9, 0.9)
+text = "0"
+label_settings = SubResource("LabelSettings_ya4ey")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Best" type="Label" parent="GameOver/Screen"]
+offset_left = -9.0
+offset_top = 7.5
+offset_right = 51.0
+offset_bottom = 22.5
+scale = Vector2(0.9, 0.9)
+text = "0"
+label_settings = SubResource("LabelSettings_ya4ey")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="New" type="Sprite2D" parent="GameOver/Screen"]
+visible = false
+position = Vector2(1, 3.5)
+texture = ExtResource("13_muem4")
+
+[node name="Medal" type="Node2D" parent="GameOver/Screen"]
+position = Vector2(-32.5, 3)
+
+[node name="Bronze" type="Sprite2D" parent="GameOver/Screen/Medal"]
+visible = false
+texture = ExtResource("13_trceg")
+
+[node name="Silver" type="Sprite2D" parent="GameOver/Screen/Medal"]
+visible = false
+texture = ExtResource("14_jbj1t")
+
+[node name="Gold" type="Sprite2D" parent="GameOver/Screen/Medal"]
+visible = false
+texture = ExtResource("15_muem4")
+
+[node name="Platinum" type="Sprite2D" parent="GameOver/Screen/Medal"]
+visible = false
+texture = ExtResource("16_dp3eg")
+
+[node name="Flash" type="ColorRect" parent="."]
+visible = false
+z_index = 1
+offset_left = -553.0
+offset_top = -716.0
+offset_right = 1447.0
+offset_bottom = 1284.0
+
+[connection signal="hit" from="Ground" to="." method="_on_ground_hit"]
+[connection signal="timeout" from="PipeTimer" to="." method="_on_pipe_timer_timeout"]
+[connection signal="pressed" from="GameOver/RestartButton" to="." method="_on_restart_button_pressed"]

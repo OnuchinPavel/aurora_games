@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://cl1vjeqd4x4l6"]
+
+[ext_resource type="Texture2D" uid="uid://tmlv0awpkcjl" path="res://assets/Tile.svg" id="1_upbjj"]
+
+[node name="Cell" type="Node2D"]
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("1_upbjj")

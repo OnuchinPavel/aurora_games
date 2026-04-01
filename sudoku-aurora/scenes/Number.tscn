@@ -1,0 +1,47 @@
+[gd_scene load_steps=6 format=3 uid="uid://b8wkvlx4dih2p"]
+
+[ext_resource type="Texture2D" uid="uid://bqnguj8brncg8" path="res://assets/SelectNumber.png" id="1_3cjuf"]
+[ext_resource type="Script" uid="uid://dkqcsfk7c5cg0" path="res://scripts/number.gd" id="1_4ybpt"]
+[ext_resource type="FontFile" uid="uid://datdv6ka1464f" path="res://fonts/Roboto-Medium.ttf" id="2_4ybpt"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_mk57a"]
+font = ExtResource("2_4ybpt")
+font_size = 224
+font_color = Color(0.145098, 0.34902, 0.74902, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_wj1qj"]
+font = ExtResource("2_4ybpt")
+font_size = 64
+font_color = Color(0.180392, 0.192157, 0.211765, 1)
+
+[node name="Number" type="TextureButton"]
+custom_minimum_size = Vector2(256, 408)
+offset_right = 40.0
+offset_bottom = 40.0
+texture_normal = ExtResource("1_3cjuf")
+stretch_mode = 3
+script = ExtResource("1_4ybpt")
+
+[node name="NumberLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 231.0
+offset_bottom = 279.0
+text = "1"
+label_settings = SubResource("LabelSettings_mk57a")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Count" type="Label" parent="."]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 265.0
+offset_right = 231.0
+offset_bottom = 341.0
+text = "6"
+label_settings = SubResource("LabelSettings_wj1qj")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

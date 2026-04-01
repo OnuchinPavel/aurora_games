@@ -1,0 +1,8 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://dnfirnws2kfb5"]
+
+[ext_resource type="FontFile" uid="uid://datdv6ka1464f" path="res://fonts/Roboto-Medium.ttf" id="1_jdtih"]
+
+[resource]
+font = ExtResource("1_jdtih")
+font_size = 64
+font_color = Color(0.337255, 0.34902, 0.384314, 1)

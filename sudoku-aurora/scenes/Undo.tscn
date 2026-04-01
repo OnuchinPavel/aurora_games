@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://ddvo8j3jfdj63"]
+
+[ext_resource type="Texture2D" uid="uid://dstujq65kh53b" path="res://assets/Undo.svg" id="1_grg1q"]
+[ext_resource type="Script" uid="uid://c2qhyp5ks1ux6" path="res://scripts/undo.gd" id="1_ww437"]
+[ext_resource type="LabelSettings" uid="uid://dnfirnws2kfb5" path="res://font_buttons.tres" id="2_c3iev"]
+[ext_resource type="Script" uid="uid://bj0fjdinixiwm" path="res://scenes/button.gd" id="3_8iqnw"]
+
+[node name="Undo" type="VBoxContainer"]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_ww437")
+
+[node name="Button" type="TextureButton" parent="."]
+custom_minimum_size = Vector2(320, 200)
+layout_mode = 2
+texture_normal = ExtResource("1_grg1q")
+stretch_mode = 3
+script = ExtResource("3_8iqnw")
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 2
+text = "Отменить"
+label_settings = ExtResource("2_c3iev")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

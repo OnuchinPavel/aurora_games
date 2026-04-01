@@ -1,0 +1,115 @@
+[gd_scene load_steps=11 format=4 uid="uid://cbhakov2sjcjb"]
+
+[ext_resource type="Script" uid="uid://cpmvnwk1o260" path="res://scripts/game.gd" id="1_cpr0p"]
+[ext_resource type="TileSet" uid="uid://dvom32dkpmth7" path="res://resources/BlockTileset.tres" id="2_78awf"]
+[ext_resource type="FontFile" uid="uid://dsed6yil7cj7l" path="res://assets/Nunito-ExtraBold.ttf" id="3_g4kob"]
+[ext_resource type="LabelSettings" uid="uid://di5hm0amgost2" path="res://resources/BestScoreFont.tres" id="3_kiw3p"]
+[ext_resource type="Texture2D" uid="uid://8fdh5sq42a3j" path="res://assets/BoardBackground.svg" id="3_s0nni"]
+[ext_resource type="LabelSettings" uid="uid://bmuhnk2hlclm3" path="res://resources/Font.tres" id="4_78awf"]
+[ext_resource type="Texture2D" uid="uid://c4a3bpfsekclh" path="res://assets/heart.png" id="5_400sg"]
+[ext_resource type="Texture2D" uid="uid://fyyus2d4kqx4" path="res://assets/restart.png" id="5_s0nni"]
+[ext_resource type="Texture2D" uid="uid://sg6y02gjqlmt" path="res://assets/crown-svgrepo-com.svg" id="7_kiw3p"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_qy1jj"]
+font = ExtResource("3_g4kob")
+font_size = 112
+shadow_size = 4
+shadow_color = Color(0, 0, 0, 0.752941)
+
+[node name="Endless" type="Node2D"]
+script = ExtResource("1_cpr0p")
+
+[node name="Camera" type="Camera2D" parent="."]
+position = Vector2(540, 960)
+
+[node name="Game" type="Node2D" parent="."]
+
+[node name="RestartButton" type="TextureButton" parent="Game"]
+offset_left = 890.0
+offset_top = 7.0
+offset_right = 1082.0
+offset_bottom = 199.0
+texture_normal = ExtResource("5_s0nni")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="BestScore" type="Node2D" parent="Game"]
+position = Vector2(0, 82)
+
+[node name="BestScoreLabel" type="Label" parent="Game/BestScore"]
+offset_left = 163.0
+offset_top = -13.0
+offset_right = 419.0
+offset_bottom = 82.0
+text = "999999"
+label_settings = ExtResource("3_kiw3p")
+vertical_alignment = 1
+
+[node name="Crown" type="Sprite2D" parent="Game/BestScore"]
+position = Vector2(91, 33)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("7_kiw3p")
+
+[node name="Score" type="Node2D" parent="Game"]
+
+[node name="Heart" type="Sprite2D" parent="Game/Score"]
+visible = false
+position = Vector2(540, 340)
+texture = ExtResource("5_400sg")
+
+[node name="ScoreLabel" type="Label" parent="Game/Score"]
+anchors_preset = -1
+anchor_top = 0.24
+anchor_right = 1.0
+anchor_bottom = 0.75
+offset_top = 220.0
+offset_right = 1080.0
+offset_bottom = 396.0
+grow_horizontal = 2
+text = "2000"
+label_settings = ExtResource("4_78awf")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Board" type="Sprite2D" parent="Game"]
+position = Vector2(540, 960)
+texture = ExtResource("3_s0nni")
+
+[node name="BoardTileMapLayer" type="TileMapLayer" parent="Game"]
+position = Vector2(60, 480)
+tile_map_data = PackedByteArray("AAADAAUABgAAAAAAAAADAAYABgABAAAAAAAEAAYABgABAAAAAAAFAAYABgABAAAAAAAFAAUABgABAAAAAAAFAAQABgACAAAAAAAEAAUABgACAAAAAAAEAAQABgACAAAAAAADAAQABgACAAAAAAACAAUABgAAAAAAAAABAAUABgAAAAAAAAAAAAUABgAAAAAAAAAGAAQABgAEAAAAAAAGAAUABgAEAAAAAAAGAAYABgAEAAAAAAAHAAYABgAEAAAAAAAHAAUABgAEAAAAAAAHAAQABgAEAAAAAAABAAQABgAFAAAAAAACAAQABgAFAAAAAAAAAAQABgAFAAAAAAAAAAMABgAFAAAAAAAAAAYABgACAAAAAAABAAYABgACAAAAAAABAAcABgACAAAAAAAAAAcABgACAAAAAAA=")
+tile_set = ExtResource("2_78awf")
+
+[node name="PreviewTileMapLayer" type="TileMapLayer" parent="Game"]
+position = Vector2(60, 480)
+tile_set = ExtResource("2_78awf")
+
+[node name="PreviewLineTileMapLayer" type="TileMapLayer" parent="Game"]
+position = Vector2(60, 480)
+tile_set = ExtResource("2_78awf")
+
+[node name="ClearFX" type="Node2D" parent="Game"]
+
+[node name="PiecesContainer" type="Node2D" parent="Game"]
+
+[node name="PieceSlot1" type="Node2D" parent="Game/PiecesContainer"]
+position = Vector2(208, 1680)
+
+[node name="PieceSlot2" type="Node2D" parent="Game/PiecesContainer"]
+position = Vector2(540, 1680)
+
+[node name="PieceSlot3" type="Node2D" parent="Game/PiecesContainer"]
+position = Vector2(872, 1680)
+
+[node name="GameOver" type="Node2D" parent="Game"]
+visible = false
+
+[node name="Label" type="Label" parent="Game/GameOver"]
+offset_right = 1080.0
+offset_bottom = 1920.0
+text = "ИГРА ОКОНЧЕНА!"
+label_settings = SubResource("LabelSettings_qy1jj")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="Game/RestartButton" to="." method="_on_restart_button_pressed"]

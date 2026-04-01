@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://dhw8ict00vn3n"]
+
+[ext_resource type="PackedScene" uid="uid://d0bsiknlebs18" path="res://Scenes/Gem.tscn" id="1_hosmx"]
+[ext_resource type="Texture2D" uid="uid://t2xtjuo6vx65" path="res://Assets/yellow.png" id="2_ex5r6"]
+
+[node name="yellow_dot" instance=ExtResource("1_hosmx")]
+color = 5
+
+[node name="Sprite2D" parent="." index="0"]
+scale = Vector2(0.156856, 0.156856)
+texture = ExtResource("2_ex5r6")

@@ -1,0 +1,112 @@
+[gd_scene load_steps=13 format=3 uid="uid://cpyb52pahft28"]
+
+[ext_resource type="Script" uid="uid://b47wm30bd1hay" path="res://scripts/main.gd" id="1_0wfyh"]
+[ext_resource type="FontFile" uid="uid://dhiw2uusufq5y" path="res://assets/Montserrat-Bold.ttf" id="2_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://c0hoaciv7nw5u" path="res://assets/Rotary.svg" id="2_sugp2"]
+[ext_resource type="Script" uid="uid://cy7m5dwg0pu0e" path="res://scripts/shuffle_button.gd" id="4_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://cadlxwb7ouqo1" path="res://assets/shuffle.svg" id="5_tbgi4"]
+[ext_resource type="Texture2D" uid="uid://bacovqsxe766g" path="res://assets/HelpIcon.svg" id="6_tipki"]
+[ext_resource type="Texture2D" uid="uid://d1ylk6odpq7of" path="res://assets/DictIcon.svg" id="7_85g3d"]
+[ext_resource type="Texture2D" uid="uid://dtyg7qwlejwdp" path="res://assets/DictProgessBar.png" id="8_tipki"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_tbgi4"]
+font = ExtResource("2_jyhfs")
+font_size = 64
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jyhfs"]
+radius = 48.3735
+
+[sub_resource type="LabelSettings" id="LabelSettings_tefeu"]
+font = ExtResource("2_jyhfs")
+font_size = 80
+shadow_color = Color(0, 0, 0, 0.313726)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ya4ey"]
+font = ExtResource("2_jyhfs")
+font_size = 50
+shadow_size = 3
+shadow_color = Color(0, 0, 0, 0.384314)
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_0wfyh")
+level_file_name = "level2.json"
+
+[node name="Camera" type="Camera2D" parent="."]
+
+[node name="Background" type="Sprite2D" parent="."]
+
+[node name="LevelLabel" type="Label" parent="."]
+offset_left = -540.0
+offset_top = -956.0
+offset_right = 540.0
+offset_bottom = -876.0
+text = "УРОВЕНЬ 1"
+label_settings = SubResource("LabelSettings_tbgi4")
+horizontal_alignment = 1
+
+[node name="CrosswordCenter" type="Node2D" parent="."]
+position = Vector2(0, -440)
+
+[node name="Rotary" type="Sprite2D" parent="."]
+position = Vector2(0, 460)
+texture = ExtResource("2_sugp2")
+
+[node name="Line" type="Line2D" parent="Rotary"]
+position = Vector2(0, -460)
+width = 64.0
+
+[node name="ShuffleButton" type="Node2D" parent="Rotary"]
+script = ExtResource("4_jyhfs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Rotary/ShuffleButton"]
+texture = ExtResource("5_tbgi4")
+
+[node name="Area2D" type="Area2D" parent="Rotary/ShuffleButton"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rotary/ShuffleButton/Area2D"]
+shape = SubResource("CircleShape2D_jyhfs")
+
+[node name="CurrentWord" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -540.0
+offset_right = 540.0
+offset_bottom = 99.0
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_tefeu")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HintButton" type="TextureButton" parent="."]
+offset_left = 360.0
+offset_top = 13.0
+offset_right = 524.0
+offset_bottom = 176.0
+texture_normal = ExtResource("6_tipki")
+
+[node name="CountLeft" type="Label" parent="HintButton"]
+layout_mode = 0
+offset_left = 99.0
+offset_right = 163.0
+offset_bottom = 64.0
+text = "3"
+label_settings = SubResource("LabelSettings_ya4ey")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Dict" type="Sprite2D" parent="."]
+position = Vector2(-438, 98)
+texture = ExtResource("7_85g3d")
+
+[node name="DictTextureProgressBar" type="TextureProgressBar" parent="Dict"]
+offset_left = -72.0
+offset_top = -72.0
+offset_right = 73.0
+offset_bottom = 72.0
+value = 55.0
+fill_mode = 4
+texture_progress = ExtResource("8_tipki")

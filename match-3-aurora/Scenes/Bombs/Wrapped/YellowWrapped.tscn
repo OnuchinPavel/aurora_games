@@ -1,0 +1,34 @@
+[gd_scene load_steps=7 format=3 uid="uid://cukwrbr8do57g"]
+
+[ext_resource type="PackedScene" uid="uid://d0bsiknlebs18" path="res://Scenes/Gem.tscn" id="1_775ti"]
+[ext_resource type="Texture2D" uid="uid://c6l0i0uw1amgu" path="res://Assets/Ellipse 8.png" id="2_rrckq"]
+[ext_resource type="Texture2D" uid="uid://bm1rybfw2r305" path="res://Assets/yellow_bomb.png" id="3_g4wp0"]
+[ext_resource type="Texture2D" uid="uid://t2xtjuo6vx65" path="res://Assets/yellow.png" id="3_ru1vq"]
+[ext_resource type="Script" uid="uid://cuom2v6sho8of" path="res://Scripts/pulser.gd" id="4_365uc"]
+
+[sub_resource type="Curve" id="Curve_g4wp0"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="Dot" instance=ExtResource("1_775ti")]
+color = 5
+candy_type = 3
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." index="0"]
+amount = 40
+texture = ExtResource("2_rrckq")
+lifetime = 0.5
+emission_shape = 1
+emission_sphere_radius = 72.0
+gravity = Vector2(0, -280)
+scale_amount_curve = SubResource("Curve_g4wp0")
+color = Color(1, 0.580392, 0.196078, 1)
+
+[node name="Sprite2D2" type="Sprite2D" parent="." index="1"]
+scale = Vector2(0.156856, 0.156856)
+texture = ExtResource("3_g4wp0")
+script = ExtResource("4_365uc")
+
+[node name="Sprite2D" parent="." index="2"]
+scale = Vector2(0.156856, 0.156856)
+texture = ExtResource("3_ru1vq")

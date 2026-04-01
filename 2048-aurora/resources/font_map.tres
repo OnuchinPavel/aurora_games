@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="FontMap" load_steps=2 format=3 uid="uid://ccadjbyh52c78"]
+
+[ext_resource type="Script" uid="uid://cdt6usjw5kgna" path="res://scripts/resources/font_map.gd" id="1_227dy"]
+
+[resource]
+script = ExtResource("1_227dy")
+font_size = {
+2: 88,
+4: 88,
+8: 88,
+16: 80,
+32: 80,
+64: 80,
+128: 56,
+256: 56,
+512: 56,
+1024: 48,
+2048: 48,
+4096: 48,
+8192: 48,
+16384: 32,
+32768: 32
+}

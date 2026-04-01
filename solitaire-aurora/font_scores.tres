@@ -1,0 +1,7 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://dvm8r1bs6idwe"]
+
+[ext_resource type="FontFile" uid="uid://ctoqmyafhyldr" path="res://solitaire/assets/Geist-Medium.ttf" id="1_opxhu"]
+
+[resource]
+font = ExtResource("1_opxhu")
+font_size = 50

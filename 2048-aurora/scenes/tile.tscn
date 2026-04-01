@@ -1,0 +1,58 @@
+[gd_scene load_steps=7 format=3 uid="uid://b3gibw5p3uhka"]
+
+[ext_resource type="Theme" uid="uid://csdrywwcvbwv2" path="res://resources/theme.tres" id="1_js76u"]
+[ext_resource type="StyleBox" uid="uid://dblgttr4knavr" path="res://resources/styles/tile_style.tres" id="2_1tyvt"]
+[ext_resource type="Script" uid="uid://ch2v7d6q37n3s" path="res://scripts/game/tile.gd" id="3_sdqi6"]
+[ext_resource type="FontFile" uid="uid://bg0svj512jn26" path="res://assets/fonts/ClearSans-Medium.ttf" id="4_6p3j2"]
+[ext_resource type="FontFile" uid="uid://bgf6na5gtavtt" path="res://assets/fonts/ClearSansBold.ttf" id="4_q7utx"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_xq4g1"]
+font = ExtResource("4_q7utx")
+font_size = 88
+font_color = Color(0.478431, 0.443137, 0.423529, 1)
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Tile" type="Panel"]
+custom_minimum_size = Vector2(138, 138)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -61.0
+offset_top = -61.0
+offset_right = 61.0
+offset_bottom = 61.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(60, 60)
+theme = ExtResource("1_js76u")
+theme_override_styles/panel = ExtResource("2_1tyvt")
+script = ExtResource("3_sdqi6")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_right = 138.0
+offset_bottom = 138.0
+theme_override_fonts/normal_font = ExtResource("4_6p3j2")
+theme_override_fonts/bold_font = ExtResource("4_q7utx")
+bbcode_enabled = true
+text = "[b][font_size=88][color=#776E65FF]2[/color][/font_size]"
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "2"
+label_settings = SubResource("LabelSettings_xq4g1")
+horizontal_alignment = 1
+vertical_alignment = 1
+justification_flags = 162

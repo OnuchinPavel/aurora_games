@@ -1,0 +1,81 @@
+[gd_scene load_steps=7 format=3 uid="uid://cell12345"]
+
+[ext_resource type="Script" uid="uid://bclgeg3mwa20" path="res://scripts/cell.gd" id="1_cell"]
+[ext_resource type="FontFile" uid="uid://c57nn4op2vuh3" path="res://assets/fonts/Baloo2-SemiBold.ttf" id="2_0s7o3"]
+[ext_resource type="Texture2D" uid="uid://ctxsbwv6ocnfx" path="res://assets/crown.svg" id="3_nm02e"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nm02e"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0s7o3"]
+bg_color = Color(0.898039, 0.45098, 0.592157, 1)
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_upbjj"]
+font = ExtResource("2_0s7o3")
+font_size = 74
+
+[node name="Cell" type="Control"]
+custom_minimum_size = Vector2(164, 164)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 80.0
+offset_bottom = 80.0
+script = ExtResource("1_cell")
+
+[node name="Highlight" type="Panel" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_nm02e")
+
+[node name="Background" type="Panel" parent="."]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0s7o3")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 36
+text = "2048"
+label_settings = SubResource("LabelSettings_upbjj")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Crown" type="TextureRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 62.0
+offset_top = 12.0
+offset_right = 862.0
+offset_bottom = 534.0
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("3_nm02e")

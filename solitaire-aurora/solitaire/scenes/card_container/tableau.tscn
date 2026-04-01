@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3 uid="uid://d2oavym5nr7ij"]
+
+[ext_resource type="Script" uid="uid://bkq1rd7opprib" path="res://solitaire/scenes/card_container/tableau.gd" id="1_b6swt"]
+[ext_resource type="Texture2D" uid="uid://ctvpmwgxp3kqq" path="res://solitaire/assets/images/spots/tableau_card_spot.png" id="2_752b6"]
+
+[node name="Tableau" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_b6swt")
+max_stack_length = 400
+stack_display_gap = 35
+max_stack_display = 52
+layout = 1
+restrict_to_top_card = false
+
+[node name="Sensor" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 150.0
+offset_bottom = 210.0
+texture = ExtResource("2_752b6")

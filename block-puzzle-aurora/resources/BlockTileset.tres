@@ -1,0 +1,18 @@
+[gd_resource type="TileSet" load_steps=3 format=3 uid="uid://dvom32dkpmth7"]
+
+[ext_resource type="Texture2D" uid="uid://crhydeoj7qaph" path="res://assets/tiles.svg" id="3_oi4mx"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fp0tb"]
+texture = ExtResource("3_oi4mx")
+texture_region_size = Vector2i(120, 120)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+
+[resource]
+tile_size = Vector2i(120, 120)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_fp0tb")

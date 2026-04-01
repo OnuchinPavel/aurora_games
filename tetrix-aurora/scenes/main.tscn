@@ -1,0 +1,300 @@
+[gd_scene load_steps=25 format=4 uid="uid://dq05pcnj58yp0"]
+
+[ext_resource type="Script" uid="uid://bptu46glijav3" path="res://scripts/Game.gd" id="1_eb6dy"]
+[ext_resource type="Texture2D" uid="uid://d4f2tsaht1uhw" path="res://assets/Background.png" id="2_trceg"]
+[ext_resource type="Texture2D" uid="uid://ced5q40ruytou" path="res://assets/Border.png" id="3_a8y0u"]
+[ext_resource type="Texture2D" uid="uid://csta18pvf4qln" path="res://assets/empty_back.svg" id="4_jkv2x"]
+[ext_resource type="Texture2D" uid="uid://dewh7ix0lwyab" path="res://assets/tiles.svg" id="5_jbj1t"]
+[ext_resource type="Texture2D" uid="uid://bfnw13vxidju0" path="res://assets/preview_tile.svg" id="6_muem4"]
+[ext_resource type="Script" uid="uid://bq1kht5hni4pg" path="res://scripts/TileMap.gd" id="7_dp3eg"]
+[ext_resource type="Texture2D" uid="uid://bgm4jqj6dfmw8" path="res://assets/NextFigure.png" id="8_0ld40"]
+[ext_resource type="FontFile" uid="uid://63cc8dr7n3n6" path="res://assets/Nunito-ExtraBold.ttf" id="9_gqmmt"]
+[ext_resource type="Script" uid="uid://cnwfrelfhn1ng" path="res://scripts/ScoreLabel.gd" id="12_pm3ni"]
+[ext_resource type="Texture2D" uid="uid://c6f6sik0v8acx" path="res://assets/PauseButton.png" id="13_trceg"]
+[ext_resource type="Texture2D" uid="uid://c6r7iteoohpa8" path="res://assets/ResumeButton.svg" id="14_jkv2x"]
+[ext_resource type="Texture2D" uid="uid://bfddn3xm4g032" path="res://assets/RestartButton.svg" id="15_jbj1t"]
+[ext_resource type="Texture2D" uid="uid://qo6fgxbi21te" path="res://assets/GrayBack.png" id="16_jbj1t"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wu01b"]
+resource_name = "square_background"
+texture = ExtResource("4_jkv2x")
+texture_region_size = Vector2i(80, 80)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pqd0y"]
+resource_name = "square_moving"
+texture = ExtResource("5_jbj1t")
+texture_region_size = Vector2i(80, 80)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8gofh"]
+resource_name = "square_set"
+texture = ExtResource("5_jbj1t")
+texture_region_size = Vector2i(80, 80)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3ies3"]
+texture = ExtResource("6_muem4")
+texture_region_size = Vector2i(80, 80)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_ar2p7"]
+tile_size = Vector2i(80, 80)
+sources/1 = SubResource("TileSetAtlasSource_pqd0y")
+sources/2 = SubResource("TileSetAtlasSource_8gofh")
+sources/0 = SubResource("TileSetAtlasSource_wu01b")
+sources/5 = SubResource("TileSetAtlasSource_3ies3")
+
+[sub_resource type="LabelSettings" id="LabelSettings_dinhu"]
+font = ExtResource("9_gqmmt")
+font_size = 56
+
+[sub_resource type="LabelSettings" id="LabelSettings_arp2o"]
+font = ExtResource("9_gqmmt")
+font_size = 100
+
+[sub_resource type="LabelSettings" id="LabelSettings_a8y0u"]
+font = ExtResource("9_gqmmt")
+font_size = 128
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(2, 2)
+
+[sub_resource type="LabelSettings" id="LabelSettings_jkv2x"]
+font = ExtResource("9_gqmmt")
+font_size = 56
+
+[sub_resource type="LabelSettings" id="LabelSettings_jbj1t"]
+font = ExtResource("9_gqmmt")
+font_size = 80
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_eb6dy")
+
+[node name="Background" type="Sprite2D" parent="."]
+texture = ExtResource("2_trceg")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="PauseButton" type="TextureButton" parent="."]
+offset_left = 431.0
+offset_top = -948.0
+offset_right = 531.0
+offset_bottom = -848.0
+texture_normal = ExtResource("13_trceg")
+
+[node name="Game" type="Node2D" parent="."]
+
+[node name="Border" type="Sprite2D" parent="Game"]
+position = Vector2(0, 80)
+texture = ExtResource("3_a8y0u")
+
+[node name="PreviewTileMap" type="TileMapLayer" parent="Game"]
+use_parent_material = true
+tile_set = SubResource("TileSet_ar2p7")
+
+[node name="TileMap" type="TileMapLayer" parent="Game" node_paths=PackedStringArray("previewTileMap")]
+use_parent_material = true
+tile_map_data = PackedByteArray("AAD7//3/AAAAAAAAAAD7//7/AAAAAAAAAAD7////AAAAAAAAAAD7/wAAAAAAAAAAAAD7/wEAAAAAAAAAAAD7/wIAAAAAAAAAAAD7/wMAAAAAAAAAAAD7/wQAAAAAAAAAAAD7/wUAAAAAAAAAAAD7/wYAAAAAAAAAAAD7/wcAAAAAAAAAAAD7/wgAAAAAAAAAAAD7/wkAAAAAAAAAAAD7/woAAAAAAAAAAAD8//3/AAAAAAAAAAD8//7/AAAAAAAAAAD8////AAAAAAAAAAD8/wAAAAAAAAAAAAD8/wEAAAAAAAAAAAD8/wIAAAAAAAAAAAD8/wMAAAAAAAAAAAD8/wQAAAAAAAAAAAD8/wUAAAAAAAAAAAD8/wYAAAAAAAAAAAD8/wcAAAAAAAAAAAD8/wgAAAAAAAAAAAD8/wkAAAAAAAAAAAD8/woAAAAAAAAAAAD9//3/AAAAAAAAAAD9//7/AAAAAAAAAAD9////AAAAAAAAAAD9/wAAAAAAAAAAAAD9/wEAAAAAAAAAAAD9/wIAAAAAAAAAAAD9/wMAAAAAAAAAAAD9/wQAAAAAAAAAAAD9/wUAAAAAAAAAAAD9/wYAAAAAAAAAAAD9/wcAAAAAAAAAAAD9/wgAAAAAAAAAAAD9/wkAAAAAAAAAAAD9/woAAAAAAAAAAAD+//3/AAAAAAAAAAD+//7/AAAAAAAAAAD+////AAAAAAAAAAD+/wAAAAAAAAAAAAD+/wEAAAAAAAAAAAD+/wIAAAAAAAAAAAD+/wMAAAAAAAAAAAD+/wQAAAAAAAAAAAD+/wUAAAAAAAAAAAD+/wYAAAAAAAAAAAD+/wcAAAAAAAAAAAD+/wgAAAAAAAAAAAD+/wkAAAAAAAAAAAD+/woAAAAAAAAAAAD///3/AAAAAAAAAAD///7/AAAAAAAAAAD/////AAAAAAAAAAD//wAAAAAAAAAAAAD//wEAAAAAAAAAAAD//wIAAAAAAAAAAAD//wMAAAAAAAAAAAD//wQAAAAAAAAAAAD//wUAAAAAAAAAAAD//wYAAAAAAAAAAAD//wcAAAAAAAAAAAD//wgAAAAAAAAAAAD//wkAAAAAAAAAAAD//woAAAAAAAAAAAAAAP3/AAAAAAAAAAAAAP7/AAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAoAAAAAAAAAAAABAP3/AAAAAAAAAAABAP7/AAAAAAAAAAABAP//AAAAAAAAAAABAAAAAAAAAAAAAAABAAEAAAAAAAAAAAABAAIAAAAAAAAAAAABAAMAAAAAAAAAAAABAAQAAAAAAAAAAAABAAUAAAAAAAAAAAABAAYAAAAAAAAAAAABAAcAAAAAAAAAAAABAAgAAAAAAAAAAAABAAkAAAAAAAAAAAABAAoAAAAAAAAAAAACAP3/AAAAAAAAAAACAP7/AAAAAAAAAAACAP//AAAAAAAAAAACAAAAAAAAAAAAAAACAAEAAAAAAAAAAAACAAIAAAAAAAAAAAACAAMAAAAAAAAAAAACAAQAAAAAAAAAAAACAAUAAAAAAAAAAAACAAYAAAAAAAAAAAACAAcAAAAAAAAAAAACAAgAAAAAAAAAAAACAAkAAAAAAAAAAAACAAoAAAAAAAAAAAADAP3/AAAAAAAAAAADAP7/AAAAAAAAAAADAP//AAAAAAAAAAADAAAAAAAAAAAAAAADAAEAAAAAAAAAAAADAAIAAAAAAAAAAAADAAMAAAAAAAAAAAADAAQAAAAAAAAAAAADAAUAAAAAAAAAAAADAAYAAAAAAAAAAAADAAcAAAAAAAAAAAADAAgAAAAAAAAAAAADAAkAAAAAAAAAAAADAAoAAAAAAAAAAAAEAP3/AAAAAAAAAAAEAP7/AAAAAAAAAAAEAP//AAAAAAAAAAAEAAAAAAAAAAAAAAAEAAEAAAAAAAAAAAAEAAIAAAAAAAAAAAAEAAMAAAAAAAAAAAAEAAQAAAAAAAAAAAAEAAUAAAAAAAAAAAAEAAYAAAAAAAAAAAAEAAcAAAAAAAAAAAAEAAgAAAAAAAAAAAAEAAkAAAAAAAAAAAAEAAoAAAAAAAAAAAD7//f/AAAAAAAAAAD7//j/AAAAAAAAAAD7//n/AAAAAAAAAAD7//r/AAAAAAAAAAD7//v/AAAAAAAAAAD7//z/AAAAAAAAAAD8//f/AAAAAAAAAAD8//j/AAAAAAAAAAD8//n/AAAAAAAAAAD8//r/AAAAAAAAAAD8//v/AAAAAAAAAAD8//z/AAAAAAAAAAD9//f/AAAAAAAAAAD9//j/AAAAAAAAAAD9//n/AAAAAAAAAAD9//r/AAAAAAAAAAD9//v/AAAAAAAAAAD9//z/AAAAAAAAAAD+//f/AAAAAAAAAAD+//j/AAAAAAAAAAD+//n/AAAAAAAAAAD+//r/AAAAAAAAAAD+//v/AAAAAAAAAAD+//z/AAAAAAAAAAD///f/AAAAAAAAAAD///j/AAAAAAAAAAD///n/AAAAAAAAAAD///r/AAAAAAAAAAD///v/AAAAAAAAAAD///z/AAAAAAAAAAAAAPf/AAAAAAAAAAAAAPj/AAAAAAAAAAAAAPn/AAAAAAAAAAAAAPr/AAAAAAAAAAAAAPv/AAAAAAAAAAAAAPz/AAAAAAAAAAABAPf/AAAAAAAAAAABAPj/AAAAAAAAAAABAPn/AAAAAAAAAAABAPr/AAAAAAAAAAABAPv/AAAAAAAAAAABAPz/AAAAAAAAAAACAPf/AAAAAAAAAAACAPj/AAAAAAAAAAACAPn/AAAAAAAAAAACAPr/AAAAAAAAAAACAPv/AAAAAAAAAAACAPz/AAAAAAAAAAADAPf/AAAAAAAAAAADAPj/AAAAAAAAAAADAPn/AAAAAAAAAAADAPr/AAAAAAAAAAADAPv/AAAAAAAAAAADAPz/AAAAAAAAAAAEAPf/AAAAAAAAAAAEAPj/AAAAAAAAAAAEAPn/AAAAAAAAAAAEAPr/AAAAAAAAAAAEAPv/AAAAAAAAAAAEAPz/AAAAAAAAAAA=")
+tile_set = SubResource("TileSet_ar2p7")
+script = ExtResource("7_dp3eg")
+previewTileMap = NodePath("../PreviewTileMap")
+
+[node name="HoldFigure" type="Sprite2D" parent="Game/TileMap"]
+position = Vector2(-316, -850)
+texture = ExtResource("8_0ld40")
+
+[node name="HoldFigureTileMap" type="TileMapLayer" parent="Game/TileMap/HoldFigure"]
+use_parent_material = true
+position = Vector2(1, -7)
+scale = Vector2(0.5, 0.5)
+tile_set = SubResource("TileSet_ar2p7")
+
+[node name="Label" type="Label" parent="Game/TileMap/HoldFigure"]
+offset_left = -90.0
+offset_top = -91.0
+offset_right = 270.0
+offset_bottom = 29.0
+scale = Vector2(0.5, 0.5)
+text = "УДЕРЖАНО"
+label_settings = SubResource("LabelSettings_dinhu")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="NextFigure" type="Sprite2D" parent="Game/TileMap"]
+position = Vector2(316, -850)
+texture = ExtResource("8_0ld40")
+
+[node name="NextFigureTileMap" type="TileMapLayer" parent="Game/TileMap/NextFigure"]
+use_parent_material = true
+position = Vector2(1, -7)
+scale = Vector2(0.5, 0.5)
+tile_set = SubResource("TileSet_ar2p7")
+
+[node name="Label" type="Label" parent="Game/TileMap/NextFigure"]
+offset_left = -90.0
+offset_top = -91.0
+offset_right = 272.0
+offset_bottom = 27.0
+scale = Vector2(0.5, 0.5)
+text = "ДАЛЕЕ"
+label_settings = SubResource("LabelSettings_dinhu")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="GameOver" type="Node2D" parent="Game/TileMap"]
+visible = false
+
+[node name="Back" type="Sprite2D" parent="Game/TileMap/GameOver"]
+texture = ExtResource("16_jbj1t")
+
+[node name="Label" type="Label" parent="Game/TileMap/GameOver"]
+offset_left = -540.0
+offset_top = -128.0
+offset_right = 540.0
+offset_bottom = 128.0
+text = "ИГРА ОКОНЧЕНА!"
+label_settings = SubResource("LabelSettings_arp2o")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Score" type="Label" parent="Game/TileMap/GameOver"]
+offset_left = -540.0
+offset_top = -432.0
+offset_right = 540.0
+offset_bottom = -153.0
+text = "ТЕКУЩИЙ
+12412412412"
+label_settings = SubResource("LabelSettings_arp2o")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BestScore" type="Label" parent="Game/TileMap/GameOver"]
+offset_left = -540.0
+offset_top = -729.0
+offset_right = 540.0
+offset_bottom = -450.0
+text = "ЛУЧШИЙ
+3141241241"
+label_settings = SubResource("LabelSettings_arp2o")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NewGameButton" type="TextureButton" parent="Game/TileMap/GameOver"]
+offset_left = -100.0
+offset_top = 100.0
+offset_right = 100.0
+offset_bottom = 300.0
+texture_normal = ExtResource("15_jbj1t")
+
+[node name="UI" type="Node2D" parent="Game"]
+script = ExtResource("12_pm3ni")
+
+[node name="ScoreLabel" type="Label" parent="Game/UI"]
+offset_left = -203.0
+offset_top = -825.0
+offset_right = 609.0
+offset_bottom = -649.0
+scale = Vector2(0.5, 0.5)
+text = "0"
+label_settings = SubResource("LabelSettings_a8y0u")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScoreText" type="Label" parent="Game/UI"]
+offset_left = -166.0
+offset_top = -847.0
+offset_right = 499.0
+offset_bottom = -759.0
+scale = Vector2(0.5, 0.5)
+text = "ОЧКИ"
+label_settings = SubResource("LabelSettings_jkv2x")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LinesText" type="Label" parent="Game/UI"]
+offset_left = 45.0
+offset_top = -947.0
+offset_right = 360.0
+offset_bottom = -859.0
+scale = Vector2(0.5, 0.5)
+text = "ЛИНИЙ"
+label_settings = SubResource("LabelSettings_jkv2x")
+horizontal_alignment = 2
+
+[node name="LinesLabel" type="Label" parent="Game/UI"]
+offset_left = 45.0
+offset_top = -931.0
+offset_right = 356.0
+offset_bottom = -755.0
+scale = Vector2(0.5, 0.5)
+text = "0"
+label_settings = SubResource("LabelSettings_a8y0u")
+horizontal_alignment = 2
+
+[node name="LevelLabel" type="Label" parent="Game/UI"]
+offset_left = -200.0
+offset_top = -931.0
+offset_right = 108.0
+offset_bottom = -755.0
+scale = Vector2(0.5, 0.5)
+text = "0"
+label_settings = SubResource("LabelSettings_a8y0u")
+
+[node name="LevelText" type="Label" parent="Game/UI"]
+offset_left = -200.0
+offset_top = -947.0
+offset_right = 115.0
+offset_bottom = -859.0
+scale = Vector2(0.5, 0.5)
+text = "УРОВЕНЬ"
+label_settings = SubResource("LabelSettings_jkv2x")
+
+[node name="PauseMenu" type="Node2D" parent="."]
+process_mode = 2
+visible = false
+
+[node name="Back" type="Sprite2D" parent="PauseMenu"]
+texture = ExtResource("16_jbj1t")
+
+[node name="ResumeButton" type="TextureButton" parent="PauseMenu"]
+offset_left = -100.0
+offset_top = 100.0
+offset_right = 100.0
+offset_bottom = 300.0
+texture_normal = ExtResource("14_jkv2x")
+
+[node name="RestartButton" type="TextureButton" parent="PauseMenu"]
+offset_left = -100.0
+offset_top = 400.0
+offset_right = 100.0
+offset_bottom = 600.0
+texture_normal = ExtResource("15_jbj1t")
+
+[node name="PauseText" type="Label" parent="PauseMenu"]
+offset_left = -150.0
+offset_top = -100.0
+offset_right = 150.0
+offset_bottom = 100.0
+text = "ПАУЗА"
+label_settings = SubResource("LabelSettings_jbj1t")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="button_up" from="PauseButton" to="." method="_on_pause_button_button_up"]
+[connection signal="button_down" from="Game/TileMap/GameOver/NewGameButton" to="Game/TileMap" method="_on_new_game_button_button_down"]
+[connection signal="button_up" from="PauseMenu/ResumeButton" to="." method="_on_resume_button_button_up"]
+[connection signal="button_up" from="PauseMenu/RestartButton" to="." method="_on_restart_button_button_up"]

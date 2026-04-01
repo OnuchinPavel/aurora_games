@@ -1,0 +1,33 @@
+[gd_scene load_steps=4 format=3 uid="uid://d1xt6cxy3b8xm"]
+
+[ext_resource type="Script" uid="uid://44fk62gam5wj" path="res://solitaire/scenes/card_container/stock.gd" id="1_jc8h1"]
+[ext_resource type="Texture2D" uid="uid://deij7ad3l8uog" path="res://solitaire/assets/cardBack.png" id="2_lllvy"]
+[ext_resource type="Texture2D" uid="uid://ctvpmwgxp3kqq" path="res://solitaire/assets/images/spots/tableau_card_spot.png" id="3_h2xyl"]
+
+[node name="Stock" type="Control"]
+custom_minimum_size = Vector2(161, 238)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jc8h1")
+
+[node name="ClickArea" type="Button" parent="."]
+layout_mode = 0
+offset_right = 160.0
+offset_bottom = 238.0
+focus_mode = 0
+icon = ExtResource("3_h2xyl")
+flat = true
+
+[node name="Sensor" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 161.0
+offset_bottom = 238.0
+mouse_filter = 2
+texture = ExtResource("2_lllvy")
+stretch_mode = 3
+
+[connection signal="pressed" from="ClickArea" to="." method="_on_stock_clicked"]

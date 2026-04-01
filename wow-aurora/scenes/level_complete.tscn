@@ -1,0 +1,49 @@
+[gd_scene load_steps=7 format=3 uid="uid://dc6jb1esgsw7a"]
+
+[ext_resource type="Script" uid="uid://bv1jgri0wwlpq" path="res://scripts/level_complete.gd" id="1_2e2w2"]
+[ext_resource type="Texture2D" uid="uid://dd2use8aeqgan" path="res://assets/Button.svg" id="1_hhoem"]
+[ext_resource type="FontFile" uid="uid://dhiw2uusufq5y" path="res://assets/Montserrat-Bold.ttf" id="2_4x1ak"]
+[ext_resource type="Texture2D" uid="uid://or2dsfxlnbhb" path="res://assets/WinBack.png" id="4_rovvh"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_2e2w2"]
+font = ExtResource("2_4x1ak")
+font_size = 80
+
+[sub_resource type="LabelSettings" id="LabelSettings_rovvh"]
+font = ExtResource("2_4x1ak")
+font_size = 104
+
+[node name="LevelComplete" type="Node2D"]
+script = ExtResource("1_2e2w2")
+
+[node name="WinBack" type="Sprite2D" parent="."]
+texture = ExtResource("4_rovvh")
+
+[node name="NextLevel" type="TextureButton" parent="."]
+offset_left = -336.0
+offset_top = 379.0
+offset_right = 336.0
+offset_bottom = 541.0
+texture_normal = ExtResource("1_hhoem")
+
+[node name="Label" type="Label" parent="NextLevel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "УРОВЕНЬ 2"
+label_settings = SubResource("LabelSettings_2e2w2")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="."]
+offset_left = -540.0
+offset_top = -100.0
+offset_right = 540.0
+offset_bottom = 100.0
+text = "Уровень пройден!"
+label_settings = SubResource("LabelSettings_rovvh")
+horizontal_alignment = 1
+vertical_alignment = 1

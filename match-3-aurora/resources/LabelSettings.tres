@@ -1,0 +1,9 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://curkgu737u62b"]
+
+[ext_resource type="FontFile" uid="uid://ca221wd5jxnv8" path="res://Assets/PTSans-Bold.ttf" id="1_vktnc"]
+
+[resource]
+font = ExtResource("1_vktnc")
+font_size = 128
+shadow_size = 4
+shadow_color = Color(0, 0, 0, 0.678431)

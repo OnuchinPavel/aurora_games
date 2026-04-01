@@ -1,0 +1,7 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://dyypytdq0va34"]
+
+[ext_resource type="FontFile" uid="uid://cqjanefmrqp8n" path="res://freecell/assets/Geist-Medium.ttf" id="1_lcqle"]
+
+[resource]
+font = ExtResource("1_lcqle")
+font_size = 28

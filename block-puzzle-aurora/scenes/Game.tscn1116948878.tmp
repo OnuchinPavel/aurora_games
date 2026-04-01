@@ -1,0 +1,86 @@
+[gd_scene load_steps=8 format=4 uid="uid://cbhakov2sjcjb"]
+
+[ext_resource type="Script" uid="uid://cpmvnwk1o260" path="res://scripts/game.gd" id="1_cpr0p"]
+[ext_resource type="TileSet" uid="uid://dvom32dkpmth7" path="res://resources/BlockTileset.tres" id="2_78awf"]
+[ext_resource type="LabelSettings" uid="uid://di5hm0amgost2" path="res://resources/BestScoreFont.tres" id="3_kiw3p"]
+[ext_resource type="Texture2D" uid="uid://8fdh5sq42a3j" path="res://assets/BoardBackground.svg" id="3_s0nni"]
+[ext_resource type="LabelSettings" uid="uid://bmuhnk2hlclm3" path="res://resources/Font.tres" id="4_78awf"]
+[ext_resource type="Texture2D" uid="uid://fyyus2d4kqx4" path="res://assets/restart.png" id="5_s0nni"]
+[ext_resource type="Texture2D" uid="uid://sg6y02gjqlmt" path="res://assets/crown-svgrepo-com.svg" id="7_kiw3p"]
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_cpr0p")
+
+[node name="Camera" type="Camera2D" parent="."]
+position = Vector2(540, 960)
+
+[node name="Score" type="Label" parent="."]
+anchors_preset = -1
+anchor_top = 0.24
+anchor_right = 1.0
+anchor_bottom = 0.75
+offset_left = 3.0
+offset_top = 210.0
+offset_right = 1083.0
+offset_bottom = 386.0
+grow_horizontal = 2
+text = "2000"
+label_settings = ExtResource("4_78awf")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BestScore2" type="Node2D" parent="."]
+position = Vector2(0, 82)
+
+[node name="BestScore" type="Label" parent="BestScore2"]
+offset_left = 116.0
+offset_top = -7.0
+offset_right = 372.0
+offset_bottom = 88.0
+text = "999999"
+label_settings = ExtResource("3_kiw3p")
+vertical_alignment = 1
+
+[node name="Crown-svgrepo-com" type="Sprite2D" parent="BestScore2"]
+position = Vector2(61, 37)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("7_kiw3p")
+
+[node name="RestartButton" type="TextureButton" parent="."]
+offset_left = 890.0
+offset_top = 7.0
+offset_right = 1082.0
+offset_bottom = 199.0
+texture_normal = ExtResource("5_s0nni")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Game" type="Node2D" parent="."]
+
+[node name="Board" type="Sprite2D" parent="Game"]
+position = Vector2(540, 960)
+texture = ExtResource("3_s0nni")
+
+[node name="BoardTileMapLayer" type="TileMapLayer" parent="Game"]
+position = Vector2(60, 480)
+tile_map_data = PackedByteArray("AAADAAUABgAAAAAAAAADAAYABgABAAAAAAAEAAYABgABAAAAAAAFAAYABgABAAAAAAAFAAUABgABAAAAAAAFAAQABgACAAAAAAAEAAUABgACAAAAAAAEAAQABgACAAAAAAADAAQABgACAAAAAAACAAUABgAAAAAAAAABAAUABgAAAAAAAAAAAAUABgAAAAAAAAAGAAQABgAEAAAAAAAGAAUABgAEAAAAAAAGAAYABgAEAAAAAAAHAAYABgAEAAAAAAAHAAUABgAEAAAAAAAHAAQABgAEAAAAAAABAAQABgAFAAAAAAACAAQABgAFAAAAAAAAAAQABgAFAAAAAAAAAAMABgAFAAAAAAAAAAYABgACAAAAAAABAAYABgACAAAAAAABAAcABgACAAAAAAAAAAcABgACAAAAAAA=")
+tile_set = ExtResource("2_78awf")
+
+[node name="PreviewTileMapLayer" type="TileMapLayer" parent="Game"]
+position = Vector2(60, 480)
+tile_set = ExtResource("2_78awf")
+
+[node name="ClearFX" type="Node2D" parent="Game"]
+
+[node name="PiecesContainer" type="Node2D" parent="Game"]
+
+[node name="PieceSlot1" type="Node2D" parent="Game/PiecesContainer"]
+position = Vector2(190, 1602)
+
+[node name="PieceSlot2" type="Node2D" parent="Game/PiecesContainer"]
+position = Vector2(515, 1590)
+
+[node name="PieceSlot3" type="Node2D" parent="Game/PiecesContainer"]
+position = Vector2(809, 1586)
+
+[connection signal="pressed" from="RestartButton" to="." method="_on_restart_button_pressed"]

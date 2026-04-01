@@ -1,0 +1,10 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://bmuhnk2hlclm3"]
+
+[ext_resource type="FontFile" uid="uid://dsed6yil7cj7l" path="res://assets/Nunito-ExtraBold.ttf" id="1_kvl7f"]
+
+[resource]
+font = ExtResource("1_kvl7f")
+font_size = 160
+shadow_size = 12
+shadow_color = Color(0, 0, 0, 0.215686)
+shadow_offset = Vector2(4, 4)

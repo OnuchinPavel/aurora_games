@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://dsa5c0wgddslk"]
+
+[ext_resource type="PackedScene" uid="uid://d0bsiknlebs18" path="res://Scenes/Gem.tscn" id="1_4w1js"]
+[ext_resource type="Texture2D" uid="uid://dju3bjxxcp614" path="res://Assets/green.png" id="2_tw01l"]
+
+[node name="GreenGem" instance=ExtResource("1_4w1js")]
+color = 1
+
+[node name="Sprite2D" parent="." index="0"]
+scale = Vector2(0.485575, 0.484215)
+texture = ExtResource("2_tw01l")

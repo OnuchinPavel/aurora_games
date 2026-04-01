@@ -1,0 +1,22 @@
+[gd_scene load_steps=6 format=3 uid="uid://bb6la26t8sqjy"]
+
+[ext_resource type="PackedScene" uid="uid://d0bsiknlebs18" path="res://Scenes/Gem.tscn" id="1_ghesl"]
+[ext_resource type="Texture2D" uid="uid://c0e5ov0hmhjbw" path="res://Assets/purple.png" id="2_ghesl"]
+[ext_resource type="PackedScene" uid="uid://du0736k7cp3yt" path="res://Scenes/Arrows.tscn" id="2_x3usf"]
+[ext_resource type="Script" uid="uid://cuom2v6sho8of" path="res://Scripts/pulser.gd" id="4_dbpvs"]
+[ext_resource type="Texture2D" uid="uid://dngg3q4yukbq5" path="res://Assets/purple_line.png" id="4_p76ea"]
+
+[node name="Dot" instance=ExtResource("1_ghesl")]
+color = 3
+candy_type = 1
+
+[node name="Arrows" parent="." index="0" instance=ExtResource("2_x3usf")]
+
+[node name="Sprite2D2" type="Sprite2D" parent="." index="1"]
+scale = Vector2(0.422581, 0.422581)
+texture = ExtResource("4_p76ea")
+script = ExtResource("4_dbpvs")
+
+[node name="Sprite2D" parent="." index="2"]
+scale = Vector2(0.422581, 0.422581)
+texture = ExtResource("2_ghesl")

@@ -1,0 +1,61 @@
+[gd_scene load_steps=8 format=3 uid="uid://b5pw5xhj6wl6"]
+
+[ext_resource type="Script" uid="uid://dja0ihk5d37p4" path="res://scripts/pencil.gd" id="1_acai2"]
+[ext_resource type="LabelSettings" uid="uid://dnfirnws2kfb5" path="res://font_buttons.tres" id="2_acai2"]
+[ext_resource type="Texture2D" uid="uid://b5cdklrxx4d1q" path="res://assets/PencilOn.svg" id="2_icngy"]
+[ext_resource type="Texture2D" uid="uid://cgya5pp4phk07" path="res://assets/PencilOff.svg" id="2_q8lye"]
+[ext_resource type="Texture2D" uid="uid://crej7vakp28cg" path="res://assets/Off.svg" id="3_q8lye"]
+[ext_resource type="FontFile" uid="uid://datdv6ka1464f" path="res://fonts/Roboto-Medium.ttf" id="4_icngy"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_qmy6f"]
+font = ExtResource("4_icngy")
+font_size = 24
+
+[node name="Pencil" type="VBoxContainer"]
+offset_right = 40.0
+offset_bottom = 40.0
+alignment = 1
+script = ExtResource("1_acai2")
+
+[node name="Button" type="TextureButton" parent="."]
+custom_minimum_size = Vector2(320, 200)
+layout_mode = 2
+toggle_mode = true
+texture_normal = ExtResource("2_q8lye")
+texture_pressed = ExtResource("2_icngy")
+stretch_mode = 3
+
+[node name="OnOff" type="TextureRect" parent="Button"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -113.0
+offset_top = -22.0
+offset_right = -31.0
+offset_bottom = 28.0
+grow_horizontal = 0
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("3_q8lye")
+
+[node name="Label" type="Label" parent="Button/OnOff"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "ВЫКЛ"
+label_settings = SubResource("LabelSettings_qmy6f")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 2
+text = "Карандаш"
+label_settings = ExtResource("2_acai2")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="toggled" from="Button" to="." method="_on_button_toggled"]

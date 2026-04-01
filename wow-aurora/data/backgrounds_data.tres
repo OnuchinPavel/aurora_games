@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BackgroundsData" load_steps=8 format=3 uid="uid://lfmqbn31g6w3"]
+
+[ext_resource type="Script" uid="uid://cqo1rwxms3k36" path="res://scripts/backgrounds_data.gd" id="1_16fku"]
+[ext_resource type="Texture2D" uid="uid://q05j85grmoer" path="res://assets/def2.png" id="2_7wy3g"]
+[ext_resource type="Texture2D" uid="uid://cwd8jy7x76817" path="res://assets/green_background.png" id="2_ltawn"]
+[ext_resource type="Texture2D" uid="uid://cnscg7mdx7r3f" path="res://assets/mount2.png" id="3_ltawn"]
+[ext_resource type="Texture2D" uid="uid://b18x56m7527gh" path="res://assets/cave.png" id="4_7gsjg"]
+[ext_resource type="Texture2D" uid="uid://dvg3uoy48img0" path="res://assets/desert.png" id="5_4cgk2"]
+[ext_resource type="Texture2D" uid="uid://bpkwdkj7704qp" path="res://assets/polar.png" id="6_uyvvv"]
+
+[resource]
+script = ExtResource("1_16fku")
+backgrounds = Dictionary[String, Texture]({
+"cave": ExtResource("4_7gsjg"),
+"default": ExtResource("2_7wy3g"),
+"desert": ExtResource("5_4cgk2"),
+"green": ExtResource("2_ltawn"),
+"mount": ExtResource("3_ltawn"),
+"polar": ExtResource("6_uyvvv")
+})
+metadata/_custom_type_script = "uid://cqo1rwxms3k36"

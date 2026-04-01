@@ -1,0 +1,28 @@
+[gd_scene load_steps=3 format=3 uid="uid://bfy73ufom0pxp"]
+
+[ext_resource type="Script" uid="uid://drafjd6urr8vy" path="res://solitaire/scenes/card_container/waste.gd" id="1_mkhfs"]
+[ext_resource type="Texture2D" uid="uid://ctvpmwgxp3kqq" path="res://solitaire/assets/images/spots/tableau_card_spot.png" id="2_6ygf5"]
+
+[node name="Waste" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_mkhfs")
+max_stack_display = 52
+layout = 3
+enable_drop_zone = false
+
+[node name="Cards" type="Control" parent="."]
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="Sensor" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 150.0
+offset_bottom = 210.0
+mouse_filter = 2
+texture = ExtResource("2_6ygf5")

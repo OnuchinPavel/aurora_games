@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3 uid="uid://dlswmk4dginqp"]
+
+[ext_resource type="Script" uid="uid://7vf7agf8wv4f" path="res://scripts/piece.gd" id="1_tk1p6"]
+[ext_resource type="TileSet" uid="uid://begwk33pvfal6" path="res://resources/ShadowTiles.tres" id="2_56o36"]
+[ext_resource type="TileSet" uid="uid://dvom32dkpmth7" path="res://resources/BlockTileset.tres" id="2_lxuho"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ebr80"]
+size = Vector2(140, 140)
+
+[node name="Piece" type="Node2D"]
+script = ExtResource("1_tk1p6")
+
+[node name="ShadowTileMapLayer" type="TileMapLayer" parent="."]
+position = Vector2(32, 32)
+tile_set = ExtResource("2_56o36")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+tile_set = ExtResource("2_lxuho")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_ebr80")

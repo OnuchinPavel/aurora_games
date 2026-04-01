@@ -1,0 +1,142 @@
+[gd_scene load_steps=8 format=3 uid="uid://cn5pd3gk2fv75"]
+
+[ext_resource type="Script" uid="uid://bdqr5u6hcxbq0" path="res://scripts/cell.gd" id="1_8ypbm"]
+[ext_resource type="Texture2D" uid="uid://pimbqqaqtoo8" path="res://assets/cell/normal.svg" id="1_rd428"]
+[ext_resource type="LabelSettings" uid="uid://n26oc2s575v8" path="res://font_cell.tres" id="3_g6ws7"]
+[ext_resource type="FontFile" uid="uid://dbau5onbf7eji" path="res://fonts/Roboto-Regular.ttf" id="4_60yta"]
+[ext_resource type="Script" uid="uid://cksr3x3ie82na" path="res://scenes/label_pivot.gd" id="4_74kmm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rd428"]
+size = Vector2(112, 112)
+
+[sub_resource type="LabelSettings" id="LabelSettings_74kmm"]
+font = ExtResource("4_60yta")
+font_size = 64
+font_color = Color(0, 0, 0, 1)
+
+[node name="Cell" type="Area2D"]
+texture_filter = 2
+script = ExtResource("1_8ypbm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_rd428")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("1_rd428")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -56.0
+offset_top = -56.0
+offset_right = 56.0
+offset_bottom = 56.0
+label_settings = ExtResource("3_g6ws7")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("4_74kmm")
+
+[node name="Pencil" type="Node2D" parent="."]
+position = Vector2(-57, -57)
+
+[node name="1" type="Label" parent="Pencil"]
+visible = false
+offset_right = 76.0
+offset_bottom = 76.0
+scale = Vector2(0.5, 0.5)
+text = "1"
+label_settings = SubResource("LabelSettings_74kmm")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="2" type="Label" parent="Pencil"]
+visible = false
+offset_left = 38.0
+offset_right = 114.0
+offset_bottom = 76.0
+scale = Vector2(0.5, 0.5)
+text = "2"
+label_settings = SubResource("LabelSettings_74kmm")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="3" type="Label" parent="Pencil"]
+visible = false
+offset_left = 76.0
+offset_right = 152.0
+offset_bottom = 76.0
+scale = Vector2(0.5, 0.5)
+text = "3"
+label_settings = SubResource("LabelSettings_74kmm")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="4" type="Label" parent="Pencil"]
+visible = false
+offset_top = 38.0
+offset_right = 76.0
+offset_bottom = 114.0
+scale = Vector2(0.5, 0.5)
+text = "4"
+label_settings = SubResource("LabelSettings_74kmm")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="5" type="Label" parent="Pencil"]
+visible = false
+offset_left = 38.0
+offset_top = 38.0
+offset_right = 114.0
+offset_bottom = 114.0
+scale = Vector2(0.5, 0.5)
+text = "5"
+label_settings = SubResource("LabelSettings_74kmm")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="6" type="Label" parent="Pencil"]
+visible = false
+offset_left = 76.0
+offset_top = 38.0
+offset_right = 152.0
+offset_bottom = 114.0
+scale = Vector2(0.5, 0.5)
+text = "6"
+label_settings = SubResource("LabelSettings_74kmm")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="7" type="Label" parent="Pencil"]
+visible = false
+offset_top = 76.0
+offset_right = 76.0
+offset_bottom = 152.0
+scale = Vector2(0.5, 0.5)
+text = "7"
+label_settings = SubResource("LabelSettings_74kmm")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="8" type="Label" parent="Pencil"]
+visible = false
+offset_left = 38.0
+offset_top = 76.0
+offset_right = 114.0
+offset_bottom = 152.0
+scale = Vector2(0.5, 0.5)
+text = "8"
+label_settings = SubResource("LabelSettings_74kmm")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="9" type="Label" parent="Pencil"]
+visible = false
+offset_left = 76.0
+offset_top = 76.0
+offset_right = 152.0
+offset_bottom = 152.0
+scale = Vector2(0.5, 0.5)
+text = "9"
+label_settings = SubResource("LabelSettings_74kmm")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]

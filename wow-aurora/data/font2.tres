@@ -1,0 +1,8 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://dfah45x7t8mjf"]
+
+[ext_resource type="FontFile" uid="uid://dhiw2uusufq5y" path="res://assets/Montserrat-Bold.ttf" id="1_rd2qo"]
+
+[resource]
+font = ExtResource("1_rd2qo")
+font_size = 104
+shadow_color = Color(0, 0, 0, 0.313726)

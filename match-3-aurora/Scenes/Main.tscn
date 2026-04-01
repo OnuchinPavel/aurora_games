@@ -1,0 +1,142 @@
+[gd_scene load_steps=19 format=4 uid="uid://c5ns0qwbr1h00"]
+
+[ext_resource type="Script" uid="uid://bqqjptm1d8vq4" path="res://Scripts/Zoomer.gd" id="1_bmxlf"]
+[ext_resource type="Texture2D" uid="uid://cy511iafqodug" path="res://Assets/Rectangle 323.png" id="2_bmxlf"]
+[ext_resource type="Texture2D" uid="uid://imhlwkdj0yff" path="res://Assets/Frame.png" id="3_bmxlf"]
+[ext_resource type="Texture2D" uid="uid://dx8mik16n4biv" path="res://Assets/BackTileMap.svg" id="3_v1gob"]
+[ext_resource type="Script" uid="uid://kc38sknab6u3" path="res://Scripts/Grid.gd" id="5_v1gob"]
+[ext_resource type="LabelSettings" uid="uid://curkgu737u62b" path="res://resources/LabelSettings.tres" id="6_jw32o"]
+[ext_resource type="Script" uid="uid://drl68ttfdnvh5" path="res://Scripts/UI.gd" id="7_50glp"]
+[ext_resource type="Texture2D" uid="uid://3j8hpnkp2ikh" path="res://Assets/WinBack.png" id="7_grg3l"]
+[ext_resource type="Texture2D" uid="uid://bygj1tsgoltgi" path="res://Assets/ProgressBar.png" id="8_bmxlf"]
+[ext_resource type="Texture2D" uid="uid://cghiw8s1mnt2m" path="res://Assets/ProgressBarFill.png" id="9_4kpch"]
+[ext_resource type="FontFile" uid="uid://dsed6yil7cj7l" path="res://Assets/Nunito/static/Nunito-ExtraBold.ttf" id="10_0sclb"]
+[ext_resource type="FontFile" uid="uid://ca221wd5jxnv8" path="res://Assets/PTSans-Bold.ttf" id="10_4kpch"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jw32o"]
+texture = ExtResource("3_v1gob")
+texture_region_size = Vector2i(135, 135)
+0:0/0 = 0
+1:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_3so38"]
+tile_size = Vector2i(135, 135)
+sources/1 = SubResource("TileSetAtlasSource_jw32o")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pbw6q"]
+texture = ExtResource("3_v1gob")
+texture_region_size = Vector2i(135, 135)
+0:0/0 = 0
+1:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_b2bpf"]
+tile_size = Vector2i(135, 135)
+sources/1 = SubResource("TileSetAtlasSource_pbw6q")
+
+[sub_resource type="LabelSettings" id="LabelSettings_ufevr"]
+font = ExtResource("10_0sclb")
+font_size = 112
+shadow_size = 4
+shadow_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_grg3l"]
+font = ExtResource("10_4kpch")
+font_size = 54
+shadow_size = 4
+shadow_color = Color(0, 0, 0, 0.678431)
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_bmxlf")
+
+[node name="Background" type="Sprite2D" parent="."]
+texture = ExtResource("2_bmxlf")
+
+[node name="Frame" type="Sprite2D" parent="."]
+position = Vector2(0, 40)
+texture = ExtResource("3_bmxlf")
+
+[node name="TileMaps" type="Node2D" parent="."]
+
+[node name="BackTileMapLayer" type="TileMapLayer" parent="TileMaps"]
+tile_map_data = PackedByteArray("AAD8//z/AQAAAAAAAAD8//3/AQABAAAAAAD8//7/AQAAAAAAAAD8////AQABAAAAAAD8/wAAAQAAAAAAAAD8/wEAAQABAAAAAAD8/wIAAQAAAAAAAAD8/wMAAQABAAAAAAD9//z/AQABAAAAAAD9//3/AQAAAAAAAAD9//7/AQABAAAAAAD9////AQAAAAAAAAD9/wAAAQABAAAAAAD9/wEAAQAAAAAAAAD9/wIAAQABAAAAAAD9/wMAAQAAAAAAAAD+//z/AQAAAAAAAAD+//3/AQABAAAAAAD+//7/AQAAAAAAAAD+////AQABAAAAAAD+/wAAAQAAAAAAAAD+/wEAAQABAAAAAAD+/wIAAQAAAAAAAAD+/wMAAQABAAAAAAD///z/AQABAAAAAAD///3/AQAAAAAAAAD///7/AQABAAAAAAD/////AQAAAAAAAAD//wAAAQABAAAAAAD//wEAAQAAAAAAAAD//wIAAQABAAAAAAD//wMAAQAAAAAAAAAAAPz/AQAAAAAAAAAAAP3/AQABAAAAAAAAAP7/AQAAAAAAAAAAAP//AQABAAAAAAAAAAAAAQAAAAAAAAAAAAEAAQABAAAAAAAAAAIAAQAAAAAAAAAAAAMAAQABAAAAAAABAPz/AQABAAAAAAABAP3/AQAAAAAAAAABAP7/AQABAAAAAAABAP//AQAAAAAAAAABAAAAAQABAAAAAAABAAEAAQAAAAAAAAABAAIAAQABAAAAAAABAAMAAQAAAAAAAAACAPz/AQAAAAAAAAACAP3/AQABAAAAAAACAP7/AQAAAAAAAAACAP//AQABAAAAAAACAAAAAQAAAAAAAAACAAEAAQABAAAAAAACAAIAAQAAAAAAAAACAAMAAQABAAAAAAADAPz/AQABAAAAAAADAP3/AQAAAAAAAAADAP7/AQABAAAAAAADAP//AQAAAAAAAAADAAAAAQABAAAAAAADAAEAAQAAAAAAAAADAAIAAQABAAAAAAADAAMAAQAAAAAAAAA=")
+tile_set = SubResource("TileSet_3so38")
+
+[node name="GridTileMapLayer" type="TileMapLayer" parent="TileMaps"]
+visible = false
+tile_map_data = PackedByteArray("AAD8//z/AQABAAAAAAD9//z/AQABAAAAAAD+//z/AQABAAAAAAD///z/AQABAAAAAAAAAPz/AQABAAAAAAABAPz/AQABAAAAAAACAPz/AQABAAAAAAADAPz/AQABAAAAAAADAP3/AQAAAAAAAAADAP7/AQAAAAAAAAADAP//AQAAAAAAAAADAAAAAQAAAAAAAAADAAEAAQAAAAAAAAADAAIAAQAAAAAAAAACAP3/AQAAAAAAAAACAP7/AQAAAAAAAAACAP//AQAAAAAAAAACAAAAAQAAAAAAAAACAAEAAQAAAAAAAAACAAIAAQAAAAAAAAABAAIAAQAAAAAAAAABAAEAAQAAAAAAAAABAAAAAQAAAAAAAAABAP//AQAAAAAAAAABAP7/AQAAAAAAAAABAP3/AQAAAAAAAAAAAP3/AQAAAAAAAAAAAP7/AQAAAAAAAAAAAP//AQAAAAAAAAAAAAAAAQAAAAAAAAAAAAEAAQAAAAAAAAAAAAIAAQAAAAAAAAAAAAMAAQAAAAAAAAABAAMAAQAAAAAAAAACAAMAAQAAAAAAAAADAAMAAQAAAAAAAAD//wMAAQAAAAAAAAD+/wMAAQAAAAAAAAD9/wMAAQAAAAAAAAD8/wMAAQAAAAAAAAD8/wIAAQAAAAAAAAD9/wIAAQAAAAAAAAD+/wIAAQAAAAAAAAD//wIAAQAAAAAAAAD//wEAAQAAAAAAAAD+/wEAAQAAAAAAAAD9/wEAAQAAAAAAAAD8/wEAAQAAAAAAAAD8/wAAAQAAAAAAAAD9/wAAAQAAAAAAAAD+/wAAAQAAAAAAAAD//wAAAQAAAAAAAAD/////AQAAAAAAAAD+////AQAAAAAAAAD9////AQAAAAAAAAD8////AQAAAAAAAAD8//7/AQAAAAAAAAD9//7/AQAAAAAAAAD+//7/AQAAAAAAAAD///7/AQAAAAAAAAD///3/AQAAAAAAAAD+//3/AQAAAAAAAAD9//3/AQAAAAAAAAD8//3/AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_b2bpf")
+
+[node name="Grid" type="Node2D" parent="." node_paths=PackedStringArray("WinScreen", "GameOverScreen", "tilemap_layer")]
+script = ExtResource("5_v1gob")
+WinScreen = NodePath("../WinScreen")
+GameOverScreen = NodePath("../GameOverScreen")
+tilemap_layer = NodePath("../TileMaps/GridTileMapLayer")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="GameOverScreen" type="Node2D" parent="."]
+visible = false
+
+[node name="Sprite2D" type="Sprite2D" parent="GameOverScreen"]
+texture = ExtResource("7_grg3l")
+
+[node name="Label" type="Label" parent="GameOverScreen"]
+offset_left = -540.0
+offset_top = -100.0
+offset_right = 540.0
+offset_bottom = 100.0
+text = "Игра окончена
+Нет возможных ходов"
+label_settings = SubResource("LabelSettings_ufevr")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="WinScreen" type="Node2D" parent="."]
+visible = false
+
+[node name="Sprite2D" type="Sprite2D" parent="WinScreen"]
+texture = ExtResource("7_grg3l")
+
+[node name="Label" type="Label" parent="WinScreen"]
+offset_left = -558.0
+offset_top = -105.0
+offset_right = 561.0
+offset_bottom = 95.0
+text = "Уровень пройден!"
+label_settings = SubResource("LabelSettings_ufevr")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="UI" type="Node2D" parent="."]
+script = ExtResource("7_50glp")
+
+[node name="ScoreProgressBar" type="TextureProgressBar" parent="UI"]
+offset_left = -520.0
+offset_top = 561.0
+offset_right = 520.0
+offset_bottom = 612.0
+value = 33.0
+texture_under = ExtResource("8_bmxlf")
+texture_progress = ExtResource("9_4kpch")
+
+[node name="Score" type="Label" parent="UI"]
+offset_left = -540.0
+offset_top = 541.0
+offset_right = 540.0
+offset_bottom = 629.0
+text = "3840"
+label_settings = SubResource("LabelSettings_grg3l")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Level" type="Label" parent="UI"]
+offset_left = -540.0
+offset_top = -818.0
+offset_right = 540.0
+offset_bottom = -730.0
+text = "Уровень 1"
+label_settings = ExtResource("6_jw32o")
+horizontal_alignment = 1
+vertical_alignment = 1

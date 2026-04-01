@@ -1,0 +1,23 @@
+[gd_scene load_steps=6 format=3 uid="uid://bsy6wsdolomqy"]
+
+[ext_resource type="PackedScene" uid="uid://d0bsiknlebs18" path="res://Scenes/Gem.tscn" id="1_ocghj"]
+[ext_resource type="Texture2D" uid="uid://57c1rpm43uln" path="res://Assets/orange.png" id="2_5bfcb"]
+[ext_resource type="Texture2D" uid="uid://dd8vq2551g2xp" path="res://Assets/orange_line.png" id="3_tfnni"]
+[ext_resource type="Script" uid="uid://cuom2v6sho8of" path="res://Scripts/pulser.gd" id="4_by6km"]
+[ext_resource type="PackedScene" uid="uid://du0736k7cp3yt" path="res://Scenes/Arrows.tscn" id="4_vj271"]
+
+[node name="Dot" instance=ExtResource("1_ocghj")]
+color = 2
+candy_type = 2
+
+[node name="Arrows" parent="." index="0" instance=ExtResource("4_vj271")]
+rotation = 1.5708
+
+[node name="Sprite2D2" type="Sprite2D" parent="." index="1"]
+scale = Vector2(0.395624, 0.408966)
+texture = ExtResource("3_tfnni")
+script = ExtResource("4_by6km")
+
+[node name="Sprite2D" parent="." index="2"]
+scale = Vector2(0.395624, 0.408966)
+texture = ExtResource("2_5bfcb")

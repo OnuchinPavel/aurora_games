@@ -1,0 +1,53 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Три в ряд"
+config/version="1.0.3"
+run/main_scene="uid://c5ns0qwbr1h00"
+config/features=PackedStringArray("4.4")
+boot_splash/bg_color=Color(0.137255, 0.298039, 0.533333, 1)
+config/icon="uid://dabadalgd7cs3"
+
+[autoload]
+
+GemTypes="*res://Scripts/GemTypes.gd"
+GameManager="*res://Scripts/GameManager.gd"
+PycoLog="*res://Scripts/pycolytics-godot/pyco_log.gd"
+
+[display]
+
+window/size/viewport_width=1080
+window/size/viewport_height=1920
+window/size/mode=3
+window/size/resizable=false
+window/dpi/allow_hidpi=false
+window/handheld/orientation=1
+window/vsync/vsync_mode=0
+
+[input]
+
+ui_touch={
+"deadzone": 0.5,
+"events": [Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"button_mask":0,"position":Vector2(0, 0),"global_position":Vector2(0, 0),"factor":1.0,"button_index":1,"canceled":false,"pressed":false,"double_click":false,"script":null)
+]
+}
+
+[physics]
+
+common/physics_ticks_per_second=30
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+environment/defaults/default_environment="res://default_env.tres"
